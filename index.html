@@ -24,6 +24,33 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .box label{display:block;font-size:11px;color:#8b949e;margin-bottom:4px}
 .box input{width:100%;background:#161b22;border:1px solid #30363d;border-radius:6px;color:#fff;font-size:14px;font-weight:700;text-align:center;padding:5px}
 
+/* Настройки и галочки */
+.settings-section-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#58a6ff;margin:14px 0 8px}
+.settings-section-title:first-child{margin-top:0}
+.toggle-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#161b22;
+  border:1px solid #30363d;
+  border-radius:10px;
+  padding:10px 14px;
+  gap:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+.toggle-row:hover{border-color:#58a6ff}
+.toggle-info{display:flex;flex-direction:column;gap:2px}
+.toggle-title{font-size:13px;font-weight:700;color:#fff}
+.toggle-desc{font-size:11px;color:#8b949e}
+.toggle-check{
+  width:20px;
+  height:20px;
+  accent-color:#238636;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
 .custom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .cbox{display:flex;flex-direction:column}
 .cbox label{font-size:12px;font-weight:700;color:#c9d1d9;margin-bottom:5px;display:flex;justify-content:space-between}
@@ -34,7 +61,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .save-hint{font-size:12px;color:#8b949e}
 .save-btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer}
 
-.odds-split{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.odds-split{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
 .odds-col-title{font-size:13px;font-weight:800;margin-bottom:8px;color:#ff7b72}
 .odds-col-title.purple{color:#d2a8ff}
 .odds-col-title.cyan{color:#79c0ff}
@@ -85,7 +112,11 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .skin{border-left-color:#58a6ff}.pickaxe{border-left-color:#a371f7}.glider{border-left-color:#3fb950}
 .backpack{border-left-color:#79c0ff}.kicks{border-left-color:#d29922}.pet{border-left-color:#ff7b72}
 .chal{border-left-color:#f85149;background:#241c21}
+.chal2{border-left-color:#ff7b72;background:#281a22;display:none;animation:fadeInCard .25s ease}
+.chal2.visible{display:flex}
+@keyframes fadeInCard{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .rounds{border-left-color:#39d353;background:#182420}
+.squad{border-left-color:#38bdf8;background:#16222c}
 
 /* Карточка типа оружия с замком-оверлеем */
 .weapon-card{
@@ -176,14 +207,16 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .title{font-size:11px;color:#8b949e;font-weight:700;text-transform:uppercase}
 .val{font-size:20px;font-weight:800;margin-top:2px;color:#fff;word-break:break-word;line-height:1.2}
 .val.empty-slot{font-size:16px;color:#8b949e}
-.mode-bottom .val,.chal .val{font-size:15px;line-height:1.25}
+.mode-bottom .val,.chal .val,.chal2 .val{font-size:15px;line-height:1.25}
 .rounds .val{font-size:18px;color:#56d364}
+.squad .val{font-size:17px;color:#7dd3fc}
 .weapon-card .val{font-size:17px;color:#d2a8ff}
 .rolling .val{color:#8b949e;filter:blur(.6px)}
 @keyframes popDrop{0%{transform:scale(1.22);color:#58a6ff}60%{transform:scale(.95)}100%{transform:scale(1);color:#fff}}
 .dropped .val{animation:popDrop .36s ease}
 .dropped .val.empty-slot{color:#8b949e}
 .rounds.dropped .val{color:#56d364}
+.squad.dropped .val{color:#7dd3fc}
 .weapon-card.dropped .val{color:#d2a8ff}
 .acts{display:flex;gap:6px;align-items:center;flex-shrink:0;transition:.25s}
 .btn{background:#30363d;color:#fff;border:none;border-radius:9px;width:35px;height:35px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
@@ -194,14 +227,16 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .odds-btn.purple{color:#d2a8ff}
 .odds-btn.blue{color:#58a6ff}
 .odds-list{margin:0;padding:0;list-style:none;font-size:13px}
-.odds-list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #21262d;gap:10px}
+.odds-list li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #21262d;gap:10px}
 .odds-list li:last-child{border-bottom:none}
 .chance-badge{font-weight:800;padding:2px 7px;border-radius:6px;background:#21262d;white-space:nowrap}
 
 .extra-chance-box{
-  margin-top:14px;
-  padding-top:12px;
-  border-top:1px solid #21262d;
+  margin-top:12px;
+  padding:10px 14px;
+  background:#161b22;
+  border:1px solid #30363d;
+  border-radius:10px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -212,7 +247,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 }
 .extra-chance-box input{
   width:68px;
-  background:#161b22;
+  background:#0d1117;
   border:1px solid #30363d;
   border-radius:6px;
   color:#79c0ff;
@@ -340,7 +375,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
         <button type="button" class="ms-btn active" id="sw-num">🔢 По номерам</button>
         <button type="button" class="ms-btn" id="sw-list">📝 По названиям</button>
       </div>
-      <button type="button" class="sub-btn" data-panel="st">⚙️ Кол-во (номера)</button>
+      <button type="button" class="sub-btn" data-panel="st">⚙️ Настройки</button>
       <button type="button" class="sub-btn" data-panel="custom">✏️ Вписать свои предметы</button>
       <button type="button" class="sub-btn" data-panel="modes-list">🎮 Все режимы (<span id="modes-count">0</span>)</button>
       <button type="button" class="sub-btn" data-panel="odds">📊 Все шансы</button>
@@ -348,6 +383,16 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   </div>
 
   <div class="panel" id="st">
+    <div class="settings-section-title">🔥 Режимы усложнений</div>
+    <label class="toggle-row" for="chk-second-chal">
+      <div class="toggle-info">
+        <span class="toggle-title">Второе усложнение на катку (2 челленджа одновременно)</span>
+        <span class="toggle-desc">Добавляет второй слот усложнения без дубликатов (если выпадает «Без усложнений» или оба одинаковые, перекручивает второй слот)</span>
+      </div>
+      <input type="checkbox" class="toggle-check" id="chk-second-chal">
+    </label>
+
+    <div class="settings-section-title">🔢 Количество предметов в шкафчике (для режима «По номерам»)</div>
     <div class="settings-grid">
       <div class="box"><label>Скины</label><input type="number" id="max-skin" value="82" min="1"></div>
       <div class="box"><label>Кирки</label><input type="number" id="max-pickaxe" value="41" min="1"></div>
@@ -356,6 +401,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
       <div class="box"><label>Кроссовки</label><input type="number" id="max-kicks" value="84" min="1"></div>
       <div class="box"><label>Питомцы</label><input type="number" id="max-pet" value="31" min="1"></div>
     </div>
+
     <div class="extra-chance-box">
       <span>🎒 Шанс выпадения пустого слота в разделе <b>«Дополнительно»</b> (без «Бекпака», без «Кроссовок», без «Питомца»):</span>
       <div style="display:flex;align-items:center;gap:6px">
@@ -409,7 +455,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   <div class="panel" id="odds">
     <div class="odds-split">
       <div>
-        <div class="odds-col-title">🎯 Шансы усложнений на катку:</div>
+        <div class="odds-col-title">🎯 Шансы усложнений на катку (<span id="chal-total-count">0</span> видов):</div>
         <ul class="odds-list" id="odds-ul"></ul>
       </div>
       <div>
@@ -423,7 +469,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 
   <div class="columns">
     <div class="col">
-      <div class="sec-title">🎮 1. Режим, раунды и усложнение</div>
+      <div class="sec-title">🎮 1. Режим, команда и усложнение</div>
       <div class="card mode-card" id="c-mode">
         <div class="mode-banner" id="mode-img"></div>
         <div class="mode-bottom">
@@ -433,6 +479,14 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
             <button type="button" class="btn" data-lock="mode" id="l-mode" title="Заблокировать навсегда до рестарта">🔓</button>
             <button type="button" class="btn" data-spin="mode" title="Реролл">🔄</button>
           </div>
+        </div>
+      </div>
+
+      <div class="card squad" id="c-squad">
+        <div class="info"><span class="title">👥 Размер команды</span><span class="val" id="r-squad">—</span></div>
+        <div class="acts">
+          <button type="button" class="btn" data-lock="squad" id="l-squad" title="Заблокировать навсегда до рестарта">🔓</button>
+          <button type="button" class="btn" data-spin="squad" title="Реролл">🔄</button>
         </div>
       </div>
 
@@ -450,6 +504,14 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
           <button type="button" class="btn odds-btn" data-panel="odds" title="Шансы">📊</button>
           <button type="button" class="btn" data-lock="chal" id="l-chal" title="Заблокировать навсегда до рестарта">🔓</button>
           <button type="button" class="btn" data-spin="chal" title="Реролл">🔄</button>
+        </div>
+      </div>
+
+      <div class="card chal2" id="c-chal2">
+        <div class="info"><span class="title">🔥 Усложнение #2 (<span id="chal2-prob">—</span>)</span><span class="val" id="r-chal2">—</span></div>
+        <div class="acts">
+          <button type="button" class="btn" data-lock="chal2" id="l-chal2" title="Заблокировать навсегда до рестарта">🔓</button>
+          <button type="button" class="btn" data-spin="chal2" title="Реролл">🔄</button>
         </div>
       </div>
     </div>
@@ -493,6 +555,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const modes = [
     {n:"Королевская битва (Стройка)",bg:"linear-gradient(135deg,#1e3c72,#2a5298)",ico:"🏗️",tag:"BATTLE ROYALE"},
     {n:"Нулевая высота (Zero Build)",bg:"linear-gradient(135deg,#0f2027,#2c5364)",ico:"🛡️",tag:"ZERO BUILD"},
+    {n:"Blitz (Блиц)",bg:"linear-gradient(135deg,#f12711,#f5af19)",ico:"☄️",tag:"BLITZ ROYALE"},
     {n:"Перезарядка (Reload)",bg:"linear-gradient(135deg,#4b134f,#c94b4b)",ico:"⚡",tag:"RELOAD"},
     {n:"Перезарядка: Нулевая высота",bg:"linear-gradient(135deg,#3a1c71,#d76d77)",ico:"⚡🛡️",tag:"RELOAD ZB"},
     {n:"КБ от первого лица (First Person)",bg:"linear-gradient(135deg,#0f9b0f,#000000)",ico:"🎯",tag:"FIRST PERSON BR"},
@@ -504,16 +567,30 @@ document.addEventListener('DOMContentLoaded', function() {
     {n:"Pillars",bg:"linear-gradient(135deg,#ff512f,#dd2476)",ico:"🏛️",tag:"THE PILLARS"}
   ];
 
+  const squadSizes = [
+    "👤 Соло (1 игрок)",
+    "👥 Дуо (2 игрока)",
+    "👨‍👩‍👦 Трио (3 игрока)",
+    "👨‍👩‍👧‍👦 Отряд (4 игрока)"
+  ];
+
   const SINGLE_WEAPON_CHAL = "Только один тип оружия";
+  const NO_CHAL = "Без усложнений (Обычная игра)";
 
   const challenges = [
-    {n:"Без усложнений (Обычная игра)",p:25,c:"#3fb950"},
-    {n:"Только серое и зелёное оружие",p:18,c:"#58a6ff"},
-    {n:"Без хила (только щиты или наоборот)",p:15,c:"#79c0ff"},
-    {n:SINGLE_WEAPON_CHAL,p:14,c:"#a371f7"},
-    {n:"Без машин и мобильности (пешком)",p:12,c:"#d29922"},
-    {n:"Максимум 2 слота в инвентаре",p:10,c:"#f0883e"},
-    {n:"Лут только с врагов (1-й килл киркой)",p:6,c:"#f85149"}
+    {n:NO_CHAL,p:16,c:"#3fb950"},
+    {n:"Только серое и зелёное оружие",p:12,c:"#58a6ff"},
+    {n:SINGLE_WEAPON_CHAL,p:11,c:"#a371f7"},
+    {n:"Без хила (только щиты или наоборот)",p:10,c:"#79c0ff"},
+    {n:"Без машин и мобильности (пешком)",p:9,c:"#d29922"},
+    {n:"Максимум 2 слота в инвентаре",p:8,c:"#f0883e"},
+    {n:"Без прицеливания (стрельба только от бедра)",p:7,c:"#56d364"},
+    {n:"Прыжок в самую горячую точку (первый крупный город)",p:6,c:"#79c0ff"},
+    {n:"Без перезарядки (пустое оружие выбрасывать)",p:5,c:"#d2a8ff"},
+    {n:"Игра без звука (звук на 0 или без наушников)",p:5,c:"#ffa657"},
+    {n:"Только синее оружие (редкое)",p:4,c:"#38bdf8"},
+    {n:"Лут только с врагов (1-й килл киркой)",p:4,c:"#f85149"},
+    {n:"Пацифист до топ-10 (нельзя стрелять до топ-10)",p:3,c:"#ff7b72"}
   ];
 
   const weaponTypes = [
@@ -531,17 +608,58 @@ document.addEventListener('DOMContentLoaded', function() {
     kicks: 'Кроссовок',
     pet: 'Питомца'
   };
-  const baseIds = ['mode','rounds','chal','skin','pickaxe','glider','backpack','kicks','pet'];
+  const baseIds = ['mode','squad','rounds','chal','skin','pickaxe','glider','backpack','kicks','pet'];
   const mainItems = [{id:'skin',t:'🧍 Скин'},{id:'pickaxe',t:'⛏️ Кирка'},{id:'glider',t:'🪂 Дельтаплан'}];
   const extraItems = [{id:'backpack',t:'🎒 Бекпак'},{id:'kicks',t:'👟 Кроссовки'},{id:'pet',t:'🐾 Питомец'}];
 
-  const locks = {mode:false,rounds:false,chal:false,weapon:false};
+  const locks = {mode:false,squad:false,rounds:false,chal:false,chal2:false,weapon:false};
   const timers = {};
   let availableLocks = 1;
   let sourceMode = 'num';
   let toastTimer = null;
   let isWeaponUnlocked = false;
   let fallAnimTimer = null;
+  let secondChalEnabled = false;
+  let currentChal1 = "";
+  let currentChal2 = "";
+
+  function getActiveIds() {
+    let ids = baseIds.slice();
+    if (secondChalEnabled) ids.push('chal2');
+    if (isWeaponUnlocked) ids.push('weapon');
+    return ids;
+  }
+
+  function getAllPossibleIds() {
+    return baseIds.concat(['chal2', 'weapon']);
+  }
+
+  function checkWeaponCondition() {
+    const hasSingleWeapon = (currentChal1 === SINGLE_WEAPON_CHAL) || (secondChalEnabled && currentChal2 === SINGLE_WEAPON_CHAL);
+    setWeaponUnlocked(hasSingleWeapon);
+  }
+
+  function setSecondChalEnabled(enabled) {
+    secondChalEnabled = enabled;
+    const c2Card = document.getElementById('c-chal2');
+    if (enabled) {
+      c2Card.classList.add('visible');
+      spin('chal2', false);
+    } else {
+      c2Card.classList.remove('visible');
+      currentChal2 = "";
+      if (locks.chal2) {
+        locks.chal2 = false;
+        availableLocks++;
+      }
+      checkWeaponCondition();
+    }
+    updateLockUI();
+  }
+
+  document.getElementById('chk-second-chal').addEventListener('change', function(e) {
+    setSecondChalEnabled(e.target.checked);
+  });
 
   function getEmptyExtraChance() {
     const raw = parseFloat(document.getElementById('empty-extra-chance').value);
@@ -576,10 +694,6 @@ document.addEventListener('DOMContentLoaded', function() {
       '</div>';
     modesGrid.appendChild(card);
   });
-
-  function getActiveIds() {
-    return isWeaponUnlocked ? baseIds.concat(['weapon']) : baseIds;
-  }
 
   function setWeaponUnlocked(unlock) {
     const wCard = document.getElementById('c-weapon');
@@ -656,6 +770,7 @@ document.addEventListener('DOMContentLoaded', function() {
   renderCards(mainItems, 'sec-main');
   renderCards(extraItems, 'sec-extra');
 
+  document.getElementById('chal-total-count').textContent = challenges.length;
   const ul = document.getElementById('odds-ul');
   challenges.forEach(function(ch) {
     const li = document.createElement('li');
@@ -677,7 +792,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (locks[id]) lockedCount++;
     });
 
-    baseIds.concat(['weapon']).forEach(function(id) {
+    getAllPossibleIds().forEach(function(id) {
       const card = document.getElementById('c-' + id);
       const btn = document.getElementById('l-' + id);
       const isThisLocked = locks[id];
@@ -704,6 +819,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function tgl(id) {
     if (id === 'weapon' && !isWeaponUnlocked) return;
+    if (id === 'chal2' && !secondChalEnabled) return;
 
     if (locks[id]) {
       const btn = document.getElementById('l-' + id);
@@ -729,7 +845,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function restartAll() {
-    baseIds.concat(['weapon']).forEach(function(id) {
+    getAllPossibleIds().forEach(function(id) {
       locks[id] = false;
     });
     availableLocks = 1;
@@ -796,7 +912,8 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function pickWeighted(list) {
-    let r = Math.random() * 100, acc = 0;
+    const total = list.reduce(function(sum, item) { return sum + item.p; }, 0);
+    let r = Math.random() * total, acc = 0;
     for (let k = 0; k < list.length; k++) {
       acc += list[k].p;
       if (r <= acc) return list[k];
@@ -820,6 +937,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function spin(id, force) {
     if (id === 'weapon' && !isWeaponUnlocked) return;
+    if (id === 'chal2' && !secondChalEnabled) return;
     if (locks[id] && !force) return;
     if (locks[id] && force) {
       showToast('Этот слот заблокирован! Нажми «Рестарт», чтобы разблокировать.');
@@ -837,6 +955,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const m = modes[Math.floor(Math.random() * modes.length)];
         v.textContent = m.n;
         setModeVisual(m);
+      } else if (id === 'squad') {
+        v.textContent = squadSizes[Math.floor(Math.random() * squadSizes.length)];
       } else if (id === 'rounds') {
         const rNum = Math.floor(Math.random() * 5) + 1;
         v.textContent = formatRounds(rNum);
@@ -847,7 +967,24 @@ document.addEventListener('DOMContentLoaded', function() {
         prob.textContent = 'шанс ' + ch.p + '%';
         prob.style.color = ch.c;
         if (isFinal) {
-          setWeaponUnlocked(ch.n === SINGLE_WEAPON_CHAL);
+          currentChal1 = ch.n;
+          checkWeaponCondition();
+          if (secondChalEnabled && !locks.chal2 && currentChal2 === currentChal1) {
+            spin('chal2', false);
+          }
+        }
+      } else if (id === 'chal2') {
+        const pool = challenges.filter(function(item) {
+          return item.n !== NO_CHAL && item.n !== currentChal1;
+        });
+        const ch2 = pickWeighted(pool.length > 0 ? pool : challenges);
+        v.textContent = ch2.n;
+        const prob2 = document.getElementById('chal2-prob');
+        prob2.textContent = 'шанс ' + ch2.p + '%';
+        prob2.style.color = ch2.c;
+        if (isFinal) {
+          currentChal2 = ch2.n;
+          checkWeaponCondition();
         }
       } else if (id === 'weapon') {
         const wt = pickWeighted(weaponTypes);
