@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{margin:0;background:#090c10;color:#fff;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:20px}
-.app{background:#161b22;border:2px solid #30363d;border-radius:20px;padding:20px;width:100%;max-width:1260px;box-shadow:0 12px 40px rgba(0,0,0,.8)}
+.app{background:#161b22;border:2px solid #30363d;border-radius:20px;padding:20px;width:100%;max-width:1260px;box-shadow:0 12px 40px rgba(0,0,0,.8);position:relative}
 .header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #30363d}
 h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#58a6ff}
 .top-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -56,26 +56,126 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 @keyframes popDrop{0%{transform:scale(1.22);color:#58a6ff}60%{transform:scale(.95)}100%{transform:scale(1);color:#fff}}
 .dropped .val{animation:popDrop .36s ease}
 .acts{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.btn{background:#30363d;color:#fff;border:none;border-radius:9px;width:35px;height:35px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn{background:#30363d;color:#fff;border:none;border-radius:9px;width:35px;height:35px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
 .btn:hover{background:#484f58}
-.btn.active{background:#f0883e;color:#0d1117}
+.btn.active{background:#f0883e;color:#0d1117;cursor:not-allowed}
+.btn.disabled{opacity:.35;cursor:not-allowed}
 .odds-btn{width:auto;padding:0 10px;font-size:11px;font-weight:700;background:#30363d;color:#ff7b72}
 .odds-list{margin:0;padding:0;list-style:none;font-size:13px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px}
 .odds-list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #21262d;gap:10px}
 .chance-badge{font-weight:800;padding:2px 7px;border-radius:6px;background:#21262d;white-space:nowrap}
-.spin-all{width:100%;margin-top:16px;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;cursor:pointer;box-shadow:0 4px 15px rgba(46,160,67,.4)}
+
+/* Красивая плашка лимита блокировки */
+.lock-banner{
+  margin-top:16px;
+  background:linear-gradient(90deg, rgba(240,136,62,0.12) 0%, rgba(22,27,34,0.8) 50%, rgba(240,136,62,0.12) 100%);
+  border:1px solid rgba(240,136,62,0.38);
+  border-radius:12px;
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:13px;
+  color:#e6edf3;
+  transition:.25s;
+}
+.lock-banner.empty-locks{
+  background:linear-gradient(90deg, rgba(248,81,73,0.16) 0%, rgba(36,24,28,0.9) 50%, rgba(248,81,73,0.16) 100%);
+  border-color:rgba(248,81,73,0.55);
+}
+.lock-pill{
+  background:rgba(240,136,62,0.2);
+  border:1px solid rgba(240,136,62,0.5);
+  color:#ffa657;
+  font-weight:800;
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:999px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  white-space:nowrap;
+}
+.lock-banner.empty-locks .lock-pill{
+  background:rgba(248,81,73,0.22);
+  border-color:rgba(248,81,73,0.6);
+  color:#ff7b72;
+}
+
+/* Всплывающее предупреждение */
+.toast{
+  position:fixed;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%) translateY(-120px);
+  background:#2d1619;
+  border:2px solid #f85149;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:14px;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(0,0,0,.75);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .28s cubic-bezier(.18,.89,.32,1.28);
+  pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@keyframes shakeX{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-6px)}
+  40%,80%{transform:translateX(6px)}
+}
+.shake{animation:shakeX .35s ease}
+
+.bottom-controls{
+  display:flex;
+  gap:12px;
+  margin-top:12px;
+}
+.spin-all{flex:1;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;cursor:pointer;box-shadow:0 4px 15px rgba(46,160,67,.4);transition:.15s}
 .spin-all:active{transform:scale(.99)}
 .spin-all:hover{filter:brightness(1.08)}
+
+.restart-btn{
+  background:#21262d;
+  color:#ff7b72;
+  border:2px solid rgba(248,81,73,.45);
+  border-radius:14px;
+  padding:0 22px;
+  font-size:14px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  cursor:pointer;
+  transition:.15s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.restart-btn:hover{background:rgba(248,81,73,.15);border-color:#f85149;color:#fff}
+.restart-btn:active{transform:scale(.98)}
 
 @media(max-width:900px){
   .columns{grid-template-columns:1fr}
   .settings-grid{grid-template-columns:repeat(3,1fr)}
   .custom-grid{grid-template-columns:1fr}
   .odds-list{grid-template-columns:1fr}
+  .lock-banner{flex-direction:column;text-align:center;gap:6px}
+  .bottom-controls{flex-direction:column}
+  .restart-btn{padding:14px}
 }
 </style>
 </head>
 <body>
+<div class="toast" id="toast">⚠️ <span id="toast-msg">Блоки закончились! Нажмите «Крутить», чтобы получить ещё +1 блок.</span></div>
+
 <div class="app">
   <div class="header">
     <h1>🎲 Fortnite Сет Рулетка</h1>
@@ -147,7 +247,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
         <div class="mode-bottom">
           <div class="info"><span class="title">Режим на катку</span><span class="val" id="r-mode">—</span></div>
           <div class="acts">
-            <button type="button" class="btn" data-lock="mode" id="l-mode" title="Заблокировать">🔓</button>
+            <button type="button" class="btn" data-lock="mode" id="l-mode" title="Заблокировать навсегда до рестарта">🔓</button>
             <button type="button" class="btn" data-spin="mode" title="Реролл">🔄</button>
           </div>
         </div>
@@ -157,7 +257,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
         <div class="info"><span class="title">🔥 Усложнение (<span id="chal-prob">—</span>)</span><span class="val" id="r-chal">—</span></div>
         <div class="acts">
           <button type="button" class="btn odds-btn" data-panel="odds" title="Шансы">📊</button>
-          <button type="button" class="btn" data-lock="chal" id="l-chal" title="Заблокировать">🔓</button>
+          <button type="button" class="btn" data-lock="chal" id="l-chal" title="Заблокировать навсегда до рестарта">🔓</button>
           <button type="button" class="btn" data-spin="chal" title="Реролл">🔄</button>
         </div>
       </div>
@@ -174,7 +274,15 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
     </div>
   </div>
 
-  <button type="button" class="spin-all" id="btn-spin-all">🎰 Крутить незаблокированное</button>
+  <div class="lock-banner" id="lock-banner">
+    <span class="lock-pill" id="lock-pill">🔓 Доступно блоков: 1</span>
+    <span id="lock-text">После каждой крутки начисляется <b>+1 блок</b>. Поставленный замок нельзя переставить до кнопки <b>«Рестарт»</b>.</span>
+  </div>
+
+  <div class="bottom-controls">
+    <button type="button" class="spin-all" id="btn-spin-all">🎰 Крутить</button>
+    <button type="button" class="restart-btn" id="btn-restart" title="Снять все блоки и начать заново">🔄 Рестарт</button>
+  </div>
 </div>
 
 <script>
@@ -184,11 +292,13 @@ document.addEventListener('DOMContentLoaded', function() {
     {n:"Нулевая высота (Zero Build)",bg:"linear-gradient(135deg,#0f2027,#2c5364)",ico:"🛡️",tag:"ZERO BUILD"},
     {n:"Перезарядка (Reload)",bg:"linear-gradient(135deg,#4b134f,#c94b4b)",ico:"⚡",tag:"RELOAD"},
     {n:"Перезарядка: Нулевая высота",bg:"linear-gradient(135deg,#3a1c71,#d76d77)",ico:"⚡🛡️",tag:"RELOAD ZB"},
-    {n:"Свободный выбор",bg:"linear-gradient(135deg,#11998e,#38ef7d)",ico:"🏝️",tag:"CHAPTER 1 OG"},
+    {n:"КБ от первого лица (First Person)",bg:"linear-gradient(135deg,#0f9b0f,#000000)",ico:"🎯",tag:"FIRST PERSON BR"},
     {n:"Рейтинговая КБ (Ranked)",bg:"linear-gradient(135deg,#8e2de2,#4a00e0)",ico:"👑",tag:"RANKED BR"},
     {n:"Рейтинговая Нулевая высота",bg:"linear-gradient(135deg,#b24592,#f15f79)",ico:"🏆",tag:"RANKED ZB"},
     {n:"Командная потасовка",bg:"linear-gradient(135deg,#c31432,#240b36)",ico:"⚔️",tag:"TEAM RUMBLE"},
-    {n:"Творческий / Box Fights",bg:"linear-gradient(135deg,#f7971e,#ffd200)",ico:"📦",tag:"CREATIVE"}
+    {n:"Творческий / Box Fights",bg:"linear-gradient(135deg,#f7971e,#ffd200)",ico:"📦",tag:"CREATIVE"},
+    {n:"Свободный выбор",bg:"linear-gradient(135deg,#00b4db,#0083b0)",ico:"✨",tag:"FREE CHOICE"},
+    {n:"Pillars",bg:"linear-gradient(135deg,#ff512f,#dd2476)",ico:"🏛️",tag:"THE PILLARS"}
   ];
 
   const challenges = [
@@ -202,11 +312,25 @@ document.addEventListener('DOMContentLoaded', function() {
   ];
 
   const slotIds = ['skin','pickaxe','glider','backpack','kicks','pet'];
+  const allIds = ['mode','chal','skin','pickaxe','glider','backpack','kicks','pet'];
   const mainItems = [{id:'skin',t:'🧍 Скин'},{id:'pickaxe',t:'⛏️ Кирка'},{id:'glider',t:'🪂 Дельтаплан'}];
   const extraItems = [{id:'backpack',t:'🎒 Бекпак'},{id:'kicks',t:'👟 Кроссовки'},{id:'pet',t:'🐾 Питомец'}];
+
   const locks = {mode:false,chal:false};
   const timers = {};
+  let availableLocks = 1;
   let sourceMode = 'num';
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toast.classList.remove('show');
+    }, 2800);
+  }
 
   function renderCards(list, elId) {
     const el = document.getElementById(elId);
@@ -218,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function() {
       div.innerHTML =
         '<div class="info"><span class="title">' + i.t + '</span><span class="val" id="r-' + i.id + '">—</span></div>' +
         '<div class="acts">' +
-          '<button type="button" class="btn" data-lock="' + i.id + '" id="l-' + i.id + '" title="Заблокировать">🔓</button>' +
+          '<button type="button" class="btn" data-lock="' + i.id + '" id="l-' + i.id + '" title="Заблокировать навсегда до рестарта">🔓</button>' +
           '<button type="button" class="btn" data-spin="' + i.id + '" title="Реролл">🔄</button>' +
         '</div>';
       el.appendChild(div);
@@ -234,6 +358,71 @@ document.addEventListener('DOMContentLoaded', function() {
     li.innerHTML = '<span>' + ch.n + '</span><span class="chance-badge" style="color:' + ch.c + '">' + ch.p + '%</span>';
     ul.appendChild(li);
   });
+
+  function updateLockUI() {
+    let lockedCount = 0;
+    allIds.forEach(function(id) {
+      if (locks[id]) lockedCount++;
+    });
+
+    allIds.forEach(function(id) {
+      const card = document.getElementById('c-' + id);
+      const btn = document.getElementById('l-' + id);
+      const isThisLocked = locks[id];
+      card.classList.toggle('locked', isThisLocked);
+      btn.classList.toggle('active', isThisLocked);
+      btn.classList.toggle('disabled', !isThisLocked && availableLocks <= 0);
+      btn.textContent = isThisLocked ? '🔒' : '🔓';
+    });
+
+    const banner = document.getElementById('lock-banner');
+    const pill = document.getElementById('lock-pill');
+    const text = document.getElementById('lock-text');
+
+    if (availableLocks <= 0) {
+      banner.classList.add('empty-locks');
+      pill.textContent = '🚫 Блоков: 0 (Заблок.: ' + lockedCount + ')';
+      text.innerHTML = 'Блоки закончились! Нажми <b>«Крутить»</b> (+1 блок) или <b>«Рестарт»</b>, чтобы сбросить все замки.';
+    } else {
+      banner.classList.remove('empty-locks');
+      pill.textContent = '🔓 Доступно блоков: ' + availableLocks + ' (Заблок.: ' + lockedCount + ')';
+      text.innerHTML = 'Можно заблокировать <b>' + availableLocks + '</b> слот(а). Поставленный блок нельзя снять или переставить до <b>«Рестарта»</b>.';
+    }
+  }
+
+  function tgl(id) {
+    if (locks[id]) {
+      const btn = document.getElementById('l-' + id);
+      btn.classList.remove('shake');
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+      showToast('Этот слот уже заблокирован! Переставить или снять блок можно только кнопкой «Рестарт».');
+      return;
+    }
+
+    if (availableLocks <= 0) {
+      const banner = document.getElementById('lock-banner');
+      banner.classList.remove('shake');
+      void banner.offsetWidth;
+      banner.classList.add('shake');
+      showToast('Блоки в этой крутке закончились! Нажми «Крутить», чтобы получить +1 блок.');
+      return;
+    }
+
+    locks[id] = true;
+    availableLocks--;
+    updateLockUI();
+  }
+
+  function restartAll() {
+    allIds.forEach(function(id) {
+      locks[id] = false;
+    });
+    availableLocks = 1;
+    updateLockUI();
+    spinAll(false);
+    showToast('Рестарт выполнен: все блоки сняты, доступен 1 новый блок!');
+  }
 
   function parseList(id) {
     const raw = document.getElementById('list-' + id).value;
@@ -282,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function() {
     sourceMode = mode;
     document.getElementById('sw-num').classList.toggle('active', mode === 'num');
     document.getElementById('sw-list').classList.toggle('active', mode === 'list');
-    spinAll();
+    spinAll(false);
   }
 
   function tglPanel(id) {
@@ -290,14 +479,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const wasOpen = p.classList.contains('open');
     document.querySelectorAll('.panel').forEach(function(x) { x.classList.remove('open'); });
     if (!wasOpen) p.classList.add('open');
-  }
-
-  function tgl(id) {
-    locks[id] = !locks[id];
-    document.getElementById('c-' + id).classList.toggle('locked', locks[id]);
-    const b = document.getElementById('l-' + id);
-    b.classList.toggle('active', locks[id]);
-    b.textContent = locks[id] ? '🔒' : '🔓';
   }
 
   function pickChallenge() {
@@ -325,6 +506,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function spin(id, force) {
     if (locks[id] && !force) return;
+    if (locks[id] && force) {
+      showToast('Этот слот заблокирован! Нажми «Рестарт», чтобы разблокировать.');
+      return;
+    }
     const c = document.getElementById('c-' + id);
     const v = document.getElementById('r-' + id);
     clearTimeout(timers[id]);
@@ -369,9 +554,23 @@ document.addEventListener('DOMContentLoaded', function() {
     tick();
   }
 
-  function spinAll() {
-    ['mode','chal','skin','pickaxe','glider','backpack','kicks','pet'].forEach(function(id, idx) {
-      if (!locks[id]) setTimeout(function() { spin(id, false); }, idx * 65);
+  function spinAll(grantBlock) {
+    const unlockedIds = allIds.filter(function(id) { return !locks[id]; });
+    if (unlockedIds.length === 0) {
+      showToast('Все слоты уже заблокированы! Нажми «Рестарт», чтобы начать заново.');
+      return;
+    }
+
+    if (grantBlock) {
+      const maxPossible = unlockedIds.length;
+      if (availableLocks < maxPossible) {
+        availableLocks++;
+      }
+      updateLockUI();
+    }
+
+    unlockedIds.forEach(function(id, idx) {
+      setTimeout(function() { spin(id, false); }, idx * 65);
     });
   }
 
@@ -389,10 +588,12 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('sw-num').addEventListener('click', function() { setSource('num'); });
   document.getElementById('sw-list').addEventListener('click', function() { setSource('list'); });
   document.getElementById('btn-save-lists').addEventListener('click', function() { saveCustomLists(true); });
-  document.getElementById('btn-spin-all').addEventListener('click', spinAll);
+  document.getElementById('btn-spin-all').addEventListener('click', function() { spinAll(true); });
+  document.getElementById('btn-restart').addEventListener('click', restartAll);
 
   loadCustomLists();
-  spinAll();
+  updateLockUI();
+  spinAll(false);
 });
 </script>
 </body>
