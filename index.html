@@ -34,11 +34,48 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .save-hint{font-size:12px;color:#8b949e}
 .save-btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer}
 
+.odds-split{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.odds-col-title{font-size:13px;font-weight:800;margin-bottom:8px;color:#ff7b72}
+.odds-col-title.purple{color:#d2a8ff}
+.odds-col-title.cyan{color:#79c0ff}
+
+/* Сетка всех режимов во вкладке */
+.modes-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.mode-item-card{
+  background:#161b22;
+  border:1px solid #30363d;
+  border-radius:12px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  transition:.2s;
+}
+.mode-item-card:hover{border-color:#58a6ff;transform:translateY(-1px)}
+.mode-item-badge{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  flex-shrink:0;
+  box-shadow:0 4px 10px rgba(0,0,0,.4);
+}
+.mode-item-info{display:flex;flex-direction:column;overflow:hidden}
+.mode-item-name{font-size:13px;font-weight:700;color:#fff;line-height:1.25}
+.mode-item-tag{font-size:10px;font-weight:800;color:#8b949e;letter-spacing:1px;margin-top:3px}
+
 .columns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
 .col{background:#0d1117;border:1px solid #30363d;border-radius:16px;padding:14px;display:flex;flex-direction:column}
 .sec-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#8b949e;margin:0 0 12px;display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid #21262d}
 
-.card{background:#21262d;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid #58a6ff;margin-bottom:10px;transition:.2s}
+.card{background:#21262d;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid #58a6ff;margin-bottom:10px;transition:.2s;position:relative;overflow:hidden}
 .card:last-child{margin-bottom:0}
 .card.locked{background:#1c2430;border-color:#f0883e!important;box-shadow:inset 0 0 12px rgba(240,136,62,.18)}
 .mode-card{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border-left:none;border:2px solid #30363d}
@@ -49,26 +86,142 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .backpack{border-left-color:#79c0ff}.kicks{border-left-color:#d29922}.pet{border-left-color:#ff7b72}
 .chal{border-left-color:#f85149;background:#241c21}
 .rounds{border-left-color:#39d353;background:#182420}
-.info{display:flex;flex-direction:column;max-width:68%;overflow:hidden}
+
+/* Карточка типа оружия с замком-оверлеем */
+.weapon-card{
+  border-left-color:#bc8cff;
+  background:linear-gradient(135deg,#251e35,#1e1b29);
+  margin-top:10px;
+}
+.weapon-card.sealed .info,
+.weapon-card.sealed .acts{
+  opacity:.25;
+  filter:blur(2px);
+  pointer-events:none;
+}
+.weapon-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(13,17,23,0.78);
+  backdrop-filter:blur(2px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  z-index:5;
+  padding:0 14px;
+  text-align:center;
+  transition:opacity .25s ease, background .25s ease;
+}
+.weapon-card.unlocked-state .weapon-overlay{
+  pointer-events:none;
+  opacity:0;
+}
+.weapon-card.falling .weapon-overlay{
+  opacity:1 !important;
+  background:rgba(13,17,23,0.15);
+  backdrop-filter:none;
+  pointer-events:none;
+}
+.seal-lock-icon{
+  font-size:24px;
+  display:inline-block;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));
+}
+.seal-text{
+  font-size:12px;
+  font-weight:700;
+  color:#c9d1d9;
+  line-height:1.25;
+}
+.seal-text b{color:#d2a8ff}
+
+/* Анимация срыва и падения замка вниз */
+@keyframes lockBreakDrop{
+  0%{
+    transform:translateY(0) rotate(0deg) scale(1);
+    opacity:1;
+  }
+  18%{
+    transform:translateY(-8px) rotate(-16deg) scale(1.25);
+    opacity:1;
+  }
+  34%{
+    transform:translateY(-5px) rotate(14deg) scale(1.2);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(95px) rotate(52deg) scale(0.75);
+    opacity:0;
+  }
+}
+.weapon-card.falling .seal-lock-icon{
+  animation:lockBreakDrop 0.85s cubic-bezier(.36,.07,.19,.97) forwards;
+}
+.weapon-card.falling .seal-text{
+  opacity:0;
+  transition:opacity .15s ease;
+}
+
+@keyframes unlockGlow{
+  0%{box-shadow:0 0 0 rgba(188,140,255,0)}
+  40%{box-shadow:0 0 24px rgba(188,140,255,.65), inset 0 0 16px rgba(188,140,255,.35)}
+  100%{box-shadow:none}
+}
+.weapon-card.glow-burst{
+  animation:unlockGlow 0.9s ease-out;
+}
+
+.info{display:flex;flex-direction:column;max-width:65%;overflow:hidden;transition:.25s}
 .title{font-size:11px;color:#8b949e;font-weight:700;text-transform:uppercase}
 .val{font-size:20px;font-weight:800;margin-top:2px;color:#fff;word-break:break-word;line-height:1.2}
+.val.empty-slot{font-size:16px;color:#8b949e}
 .mode-bottom .val,.chal .val{font-size:15px;line-height:1.25}
 .rounds .val{font-size:18px;color:#56d364}
+.weapon-card .val{font-size:17px;color:#d2a8ff}
 .rolling .val{color:#8b949e;filter:blur(.6px)}
 @keyframes popDrop{0%{transform:scale(1.22);color:#58a6ff}60%{transform:scale(.95)}100%{transform:scale(1);color:#fff}}
 .dropped .val{animation:popDrop .36s ease}
+.dropped .val.empty-slot{color:#8b949e}
 .rounds.dropped .val{color:#56d364}
-.acts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.weapon-card.dropped .val{color:#d2a8ff}
+.acts{display:flex;gap:6px;align-items:center;flex-shrink:0;transition:.25s}
 .btn{background:#30363d;color:#fff;border:none;border-radius:9px;width:35px;height:35px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
 .btn:hover{background:#484f58}
 .btn.active{background:#f0883e;color:#0d1117;cursor:not-allowed}
 .btn.disabled{opacity:.35;cursor:not-allowed}
 .odds-btn{width:auto;padding:0 10px;font-size:11px;font-weight:700;background:#30363d;color:#ff7b72}
-.odds-list{margin:0;padding:0;list-style:none;font-size:13px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px}
+.odds-btn.purple{color:#d2a8ff}
+.odds-btn.blue{color:#58a6ff}
+.odds-list{margin:0;padding:0;list-style:none;font-size:13px}
 .odds-list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #21262d;gap:10px}
+.odds-list li:last-child{border-bottom:none}
 .chance-badge{font-weight:800;padding:2px 7px;border-radius:6px;background:#21262d;white-space:nowrap}
 
-/* Красивая плашка лимита блокировки */
+.extra-chance-box{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid #21262d;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#c9d1d9;
+}
+.extra-chance-box input{
+  width:68px;
+  background:#161b22;
+  border:1px solid #30363d;
+  border-radius:6px;
+  color:#79c0ff;
+  font-size:14px;
+  font-weight:800;
+  text-align:center;
+  padding:4px;
+}
+
 .lock-banner{
   margin-top:16px;
   background:linear-gradient(90deg, rgba(240,136,62,0.12) 0%, rgba(22,27,34,0.8) 50%, rgba(240,136,62,0.12) 100%);
@@ -105,7 +258,6 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   color:#ff7b72;
 }
 
-/* Всплывающее предупреждение */
 .toast{
   position:fixed;
   top:22px;
@@ -169,7 +321,8 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   .columns{grid-template-columns:1fr}
   .settings-grid{grid-template-columns:repeat(3,1fr)}
   .custom-grid{grid-template-columns:1fr}
-  .odds-list{grid-template-columns:1fr}
+  .odds-split{grid-template-columns:1fr}
+  .modes-grid{grid-template-columns:1fr}
   .lock-banner{flex-direction:column;text-align:center;gap:6px}
   .bottom-controls{flex-direction:column}
   .restart-btn{padding:14px}
@@ -189,7 +342,8 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
       </div>
       <button type="button" class="sub-btn" data-panel="st">⚙️ Кол-во (номера)</button>
       <button type="button" class="sub-btn" data-panel="custom">✏️ Вписать свои предметы</button>
-      <button type="button" class="sub-btn" data-panel="odds">📊 Шансы усложнений</button>
+      <button type="button" class="sub-btn" data-panel="modes-list">🎮 Все режимы (<span id="modes-count">0</span>)</button>
+      <button type="button" class="sub-btn" data-panel="odds">📊 Все шансы</button>
     </div>
   </div>
 
@@ -201,6 +355,13 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
       <div class="box"><label>Бекпаки</label><input type="number" id="max-backpack" value="100" min="1"></div>
       <div class="box"><label>Кроссовки</label><input type="number" id="max-kicks" value="84" min="1"></div>
       <div class="box"><label>Питомцы</label><input type="number" id="max-pet" value="31" min="1"></div>
+    </div>
+    <div class="extra-chance-box">
+      <span>🎒 Шанс выпадения пустого слота в разделе <b>«Дополнительно»</b> (без «Бекпака», без «Кроссовок», без «Питомца»):</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <input type="number" id="empty-extra-chance" value="25" min="0" max="100">
+        <b>%</b>
+      </div>
     </div>
   </div>
 
@@ -220,26 +381,44 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
       </div>
       <div class="cbox">
         <label>🎒 Бекпаки <span id="cnt-backpack">0 шт.</span></label>
-        <textarea id="list-backpack" placeholder="Например:&#10;Без бекпака&#10;Щит Чёрного рыцаря"></textarea>
+        <textarea id="list-backpack" placeholder="Например:&#10;Щит Чёрного рыцаря&#10;Крылья любви"></textarea>
       </div>
       <div class="cbox">
         <label>👟 Кроссовки <span id="cnt-kicks">0 шт.</span></label>
-        <textarea id="list-kicks" placeholder="Например:&#10;Без кроссовок&#10;Air Jordan 1"></textarea>
+        <textarea id="list-kicks" placeholder="Например:&#10;Air Jordan 1&#10;Nike Cortez"></textarea>
       </div>
       <div class="cbox">
         <label>🐾 Питомцы <span id="cnt-pet">0 шт.</span></label>
-        <textarea id="list-pet" placeholder="Например:&#10;Без питомца&#10;Бонси"></textarea>
+        <textarea id="list-pet" placeholder="Например:&#10;Бонси&#10;Хамелеон"></textarea>
       </div>
     </div>
     <div class="save-bar">
-      <span class="save-hint">💡 Вписывай предметы <b>с новой строки</b> или <b>через запятую</b>.</span>
+      <span class="save-hint">💡 Вписывай предметы <b>с новой строки</b> или <b>через запятую</b>. Пустой слот («без ...») выпадает автоматически с заданным шансом.</span>
       <button type="button" class="save-btn" id="btn-save-lists">💾 Сохранить и переключиться на названия</button>
     </div>
   </div>
 
+  <div class="panel" id="modes-list">
+    <div style="font-size:13px;font-weight:800;margin-bottom:10px;color:#58a6ff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <span>🎮 Все режимы в рулетке (равный шанс выпадения):</span>
+      <span style="font-size:11px;color:#8b949e;font-weight:600" id="mode-each-prob">—</span>
+    </div>
+    <div class="modes-grid" id="modes-grid"></div>
+  </div>
+
   <div class="panel" id="odds">
-    <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#ff7b72">🎯 Виды и шансы усложнений на катку:</div>
-    <ul class="odds-list" id="odds-ul"></ul>
+    <div class="odds-split">
+      <div>
+        <div class="odds-col-title">🎯 Шансы усложнений на катку:</div>
+        <ul class="odds-list" id="odds-ul"></ul>
+      </div>
+      <div>
+        <div class="odds-col-title purple">🔫 Шансы типов оружия (при усложнении):</div>
+        <ul class="odds-list" id="weapon-odds-ul"></ul>
+        <div class="odds-col-title cyan" style="margin-top:14px">🎒 Шансы пустого слота (Дополнительно):</div>
+        <ul class="odds-list" id="extra-odds-ul"></ul>
+      </div>
+    </div>
   </div>
 
   <div class="columns">
@@ -250,6 +429,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
         <div class="mode-bottom">
           <div class="info"><span class="title">Режим на катку</span><span class="val" id="r-mode">—</span></div>
           <div class="acts">
+            <button type="button" class="btn odds-btn blue" data-panel="modes-list" title="Список всех режимов">📋</button>
             <button type="button" class="btn" data-lock="mode" id="l-mode" title="Заблокировать навсегда до рестарта">🔓</button>
             <button type="button" class="btn" data-spin="mode" title="Реролл">🔄</button>
           </div>
@@ -277,6 +457,18 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
     <div class="col">
       <div class="sec-title">⚔️ 2. Основное</div>
       <div id="sec-main"></div>
+      <div class="card weapon-card sealed" id="c-weapon">
+        <div class="weapon-overlay" id="weapon-overlay">
+          <span class="seal-lock-icon" id="seal-lock-icon">🔒</span>
+          <span class="seal-text">Откроется при усложнении<br><b>«Только один тип оружия»</b></span>
+        </div>
+        <div class="info"><span class="title">🔫 Тип оружия (<span id="weapon-prob">—</span>)</span><span class="val" id="r-weapon">Любое оружие</span></div>
+        <div class="acts">
+          <button type="button" class="btn odds-btn purple" data-panel="odds" title="Шансы оружия">📊</button>
+          <button type="button" class="btn" data-lock="weapon" id="l-weapon" title="Заблокировать навсегда до рестарта">🔓</button>
+          <button type="button" class="btn" data-spin="weapon" title="Реролл">🔄</button>
+        </div>
+      </div>
     </div>
 
     <div class="col">
@@ -312,26 +504,121 @@ document.addEventListener('DOMContentLoaded', function() {
     {n:"Pillars",bg:"linear-gradient(135deg,#ff512f,#dd2476)",ico:"🏛️",tag:"THE PILLARS"}
   ];
 
+  const SINGLE_WEAPON_CHAL = "Только один тип оружия";
+
   const challenges = [
     {n:"Без усложнений (Обычная игра)",p:25,c:"#3fb950"},
     {n:"Только серое и зелёное оружие",p:18,c:"#58a6ff"},
     {n:"Без хила (только щиты или наоборот)",p:15,c:"#79c0ff"},
-    {n:"Только один тип оружия (напр. ПП)",p:14,c:"#a371f7"},
+    {n:SINGLE_WEAPON_CHAL,p:14,c:"#a371f7"},
     {n:"Без машин и мобильности (пешком)",p:12,c:"#d29922"},
     {n:"Максимум 2 слота в инвентаре",p:10,c:"#f0883e"},
     {n:"Лут только с врагов (1-й килл киркой)",p:6,c:"#f85149"}
   ];
 
+  const weaponTypes = [
+    {n:"🎯 Автомат (Штурмовая винтовка)",p:25,c:"#3fb950"},
+    {n:"💥 Дробовик",p:25,c:"#58a6ff"},
+    {n:"🔫 ПП (Пистолет-пулемёт)",p:20,c:"#79c0ff"},
+    {n:"🔭 Снайперская винтовка",p:14,c:"#d2a8ff"},
+    {n:"🔫 Пистолет",p:10,c:"#f0883e"},
+    {n:"🚀 Специальное",p:6,c:"#f85149"}
+  ];
+
   const slotIds = ['skin','pickaxe','glider','backpack','kicks','pet'];
-  const allIds = ['mode','rounds','chal','skin','pickaxe','glider','backpack','kicks','pet'];
+  const extraSlotGenitive = {
+    backpack: 'Бекпака',
+    kicks: 'Кроссовок',
+    pet: 'Питомца'
+  };
+  const baseIds = ['mode','rounds','chal','skin','pickaxe','glider','backpack','kicks','pet'];
   const mainItems = [{id:'skin',t:'🧍 Скин'},{id:'pickaxe',t:'⛏️ Кирка'},{id:'glider',t:'🪂 Дельтаплан'}];
   const extraItems = [{id:'backpack',t:'🎒 Бекпак'},{id:'kicks',t:'👟 Кроссовки'},{id:'pet',t:'🐾 Питомец'}];
 
-  const locks = {mode:false,rounds:false,chal:false};
+  const locks = {mode:false,rounds:false,chal:false,weapon:false};
   const timers = {};
   let availableLocks = 1;
   let sourceMode = 'num';
   let toastTimer = null;
+  let isWeaponUnlocked = false;
+  let fallAnimTimer = null;
+
+  function getEmptyExtraChance() {
+    const raw = parseFloat(document.getElementById('empty-extra-chance').value);
+    if (isNaN(raw)) return 25;
+    return Math.max(0, Math.min(100, raw));
+  }
+
+  function updateExtraOddsTable() {
+    const emptyPct = getEmptyExtraChance();
+    const itemPct = +(100 - emptyPct).toFixed(1);
+    const eUl = document.getElementById('extra-odds-ul');
+    eUl.innerHTML =
+      '<li><span>без «Бекпака» / «Кроссовок» / «Питомца»</span><span class="chance-badge" style="color:#8b949e">' + emptyPct + '%</span></li>' +
+      '<li><span>Выпадение предмета из шкафчика</span><span class="chance-badge" style="color:#79c0ff">' + itemPct + '%</span></li>';
+  }
+
+  document.getElementById('empty-extra-chance').addEventListener('input', updateExtraOddsTable);
+  updateExtraOddsTable();
+
+  document.getElementById('modes-count').textContent = modes.length;
+  const eachPct = (100 / modes.length).toFixed(1);
+  document.getElementById('mode-each-prob').textContent = 'Всего: ' + modes.length + ' шт. (по ~' + eachPct + '% на каждый)';
+  const modesGrid = document.getElementById('modes-grid');
+  modes.forEach(function(m) {
+    const card = document.createElement('div');
+    card.className = 'mode-item-card';
+    card.innerHTML =
+      '<div class="mode-item-badge" style="background:' + m.bg + '">' + m.ico + '</div>' +
+      '<div class="mode-item-info">' +
+        '<span class="mode-item-name">' + m.n + '</span>' +
+        '<span class="mode-item-tag">' + m.tag + '</span>' +
+      '</div>';
+    modesGrid.appendChild(card);
+  });
+
+  function getActiveIds() {
+    return isWeaponUnlocked ? baseIds.concat(['weapon']) : baseIds;
+  }
+
+  function setWeaponUnlocked(unlock) {
+    const wCard = document.getElementById('c-weapon');
+    const lockIcon = document.getElementById('seal-lock-icon');
+
+    if (unlock && !isWeaponUnlocked) {
+      isWeaponUnlocked = true;
+      clearTimeout(fallAnimTimer);
+
+      lockIcon.textContent = '🔓';
+      wCard.classList.remove('sealed', 'unlocked-state', 'glow-burst');
+      void wCard.offsetWidth;
+      wCard.classList.add('falling', 'glow-burst');
+
+      spin('weapon', false);
+
+      fallAnimTimer = setTimeout(function() {
+        wCard.classList.remove('falling');
+        wCard.classList.add('unlocked-state');
+        lockIcon.textContent = '🔒';
+      }, 850);
+
+    } else if (!unlock && isWeaponUnlocked) {
+      isWeaponUnlocked = false;
+      clearTimeout(fallAnimTimer);
+      wCard.classList.remove('unlocked-state', 'falling', 'glow-burst');
+      wCard.classList.add('sealed');
+      lockIcon.textContent = '🔒';
+      document.getElementById('r-weapon').textContent = 'Любое оружие';
+      document.getElementById('weapon-prob').textContent = '—';
+      document.getElementById('weapon-prob').style.color = '#8b949e';
+
+      if (locks.weapon) {
+        locks.weapon = false;
+        availableLocks++;
+      }
+      updateLockUI();
+    }
+  }
 
   function formatRounds(n) {
     if (n === 1) return '1 раунд';
@@ -376,13 +663,21 @@ document.addEventListener('DOMContentLoaded', function() {
     ul.appendChild(li);
   });
 
+  const wUl = document.getElementById('weapon-odds-ul');
+  weaponTypes.forEach(function(wt) {
+    const li = document.createElement('li');
+    li.innerHTML = '<span>' + wt.n + '</span><span class="chance-badge" style="color:' + wt.c + '">' + wt.p + '%</span>';
+    wUl.appendChild(li);
+  });
+
   function updateLockUI() {
+    const activeIds = getActiveIds();
     let lockedCount = 0;
-    allIds.forEach(function(id) {
+    activeIds.forEach(function(id) {
       if (locks[id]) lockedCount++;
     });
 
-    allIds.forEach(function(id) {
+    baseIds.concat(['weapon']).forEach(function(id) {
       const card = document.getElementById('c-' + id);
       const btn = document.getElementById('l-' + id);
       const isThisLocked = locks[id];
@@ -408,6 +703,8 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function tgl(id) {
+    if (id === 'weapon' && !isWeaponUnlocked) return;
+
     if (locks[id]) {
       const btn = document.getElementById('l-' + id);
       btn.classList.remove('shake');
@@ -432,7 +729,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function restartAll() {
-    allIds.forEach(function(id) {
+    baseIds.concat(['weapon']).forEach(function(id) {
       locks[id] = false;
     });
     availableLocks = 1;
@@ -498,13 +795,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!wasOpen) p.classList.add('open');
   }
 
-  function pickChallenge() {
+  function pickWeighted(list) {
     let r = Math.random() * 100, acc = 0;
-    for (let k = 0; k < challenges.length; k++) {
-      acc += challenges[k].p;
-      if (r <= acc) return challenges[k];
+    for (let k = 0; k < list.length; k++) {
+      acc += list[k].p;
+      if (r <= acc) return list[k];
     }
-    return challenges[0];
+    return list[0];
   }
 
   function setModeVisual(m) {
@@ -522,6 +819,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function spin(id, force) {
+    if (id === 'weapon' && !isWeaponUnlocked) return;
     if (locks[id] && !force) return;
     if (locks[id] && force) {
       showToast('Этот слот заблокирован! Нажми «Рестарт», чтобы разблокировать.');
@@ -534,7 +832,7 @@ document.addEventListener('DOMContentLoaded', function() {
     c.classList.add('rolling');
     let s = 0;
 
-    function show() {
+    function show(isFinal) {
       if (id === 'mode') {
         const m = modes[Math.floor(Math.random() * modes.length)];
         v.textContent = m.n;
@@ -543,12 +841,31 @@ document.addEventListener('DOMContentLoaded', function() {
         const rNum = Math.floor(Math.random() * 5) + 1;
         v.textContent = formatRounds(rNum);
       } else if (id === 'chal') {
-        const ch = pickChallenge();
+        const ch = pickWeighted(challenges);
         v.textContent = ch.n;
         const prob = document.getElementById('chal-prob');
         prob.textContent = 'шанс ' + ch.p + '%';
         prob.style.color = ch.c;
+        if (isFinal) {
+          setWeaponUnlocked(ch.n === SINGLE_WEAPON_CHAL);
+        }
+      } else if (id === 'weapon') {
+        const wt = pickWeighted(weaponTypes);
+        v.textContent = wt.n;
+        const wProb = document.getElementById('weapon-prob');
+        wProb.textContent = 'шанс ' + wt.p + '%';
+        wProb.style.color = wt.c;
       } else {
+        if (extraSlotGenitive[id]) {
+          const emptyChance = getEmptyExtraChance();
+          if (Math.random() * 100 < emptyChance) {
+            v.textContent = 'без «' + extraSlotGenitive[id] + '»';
+            v.classList.add('empty-slot');
+            return;
+          }
+        }
+        v.classList.remove('empty-slot');
+
         if (sourceMode === 'list') {
           const arr = parseList(id);
           v.textContent = arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : '(список пуст)';
@@ -560,12 +877,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function tick() {
-      show();
       s++;
-      if (s < 14) {
+      const isFinal = (s >= 14);
+      show(isFinal);
+      if (!isFinal) {
         timers[id] = setTimeout(tick, 28 + Math.pow(s, 1.8) * 3);
       } else {
-        show();
         c.classList.remove('rolling');
         void c.offsetWidth;
         c.classList.add('dropped');
@@ -575,7 +892,8 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function spinAll(grantBlock) {
-    const unlockedIds = allIds.filter(function(id) { return !locks[id]; });
+    const activeIds = getActiveIds();
+    const unlockedIds = activeIds.filter(function(id) { return !locks[id]; });
     if (unlockedIds.length === 0) {
       showToast('Все слоты уже заблокированы! Нажми «Рестарт», чтобы начать заново.');
       return;
