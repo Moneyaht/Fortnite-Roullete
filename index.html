@@ -43,18 +43,21 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .card.locked{background:#1c2430;border-color:#f0883e!important;box-shadow:inset 0 0 12px rgba(240,136,62,.18)}
 .mode-card{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border-left:none;border:2px solid #30363d}
 .mode-card.locked{border-color:#f0883e!important}
-.mode-banner{height:110px;width:100%;display:flex;align-items:center;justify-content:center;position:relative;transition:.3s}
+.mode-banner{height:105px;width:100%;display:flex;align-items:center;justify-content:center;position:relative;transition:.3s}
 .mode-bottom{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
 .skin{border-left-color:#58a6ff}.pickaxe{border-left-color:#a371f7}.glider{border-left-color:#3fb950}
 .backpack{border-left-color:#79c0ff}.kicks{border-left-color:#d29922}.pet{border-left-color:#ff7b72}
 .chal{border-left-color:#f85149;background:#241c21}
+.rounds{border-left-color:#39d353;background:#182420}
 .info{display:flex;flex-direction:column;max-width:68%;overflow:hidden}
 .title{font-size:11px;color:#8b949e;font-weight:700;text-transform:uppercase}
 .val{font-size:20px;font-weight:800;margin-top:2px;color:#fff;word-break:break-word;line-height:1.2}
 .mode-bottom .val,.chal .val{font-size:15px;line-height:1.25}
+.rounds .val{font-size:18px;color:#56d364}
 .rolling .val{color:#8b949e;filter:blur(.6px)}
 @keyframes popDrop{0%{transform:scale(1.22);color:#58a6ff}60%{transform:scale(.95)}100%{transform:scale(1);color:#fff}}
 .dropped .val{animation:popDrop .36s ease}
+.rounds.dropped .val{color:#56d364}
 .acts{display:flex;gap:6px;align-items:center;flex-shrink:0}
 .btn{background:#30363d;color:#fff;border:none;border-radius:9px;width:35px;height:35px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
 .btn:hover{background:#484f58}
@@ -241,7 +244,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 
   <div class="columns">
     <div class="col">
-      <div class="sec-title">🎮 1. Режим и усложнение</div>
+      <div class="sec-title">🎮 1. Режим, раунды и усложнение</div>
       <div class="card mode-card" id="c-mode">
         <div class="mode-banner" id="mode-img"></div>
         <div class="mode-bottom">
@@ -250,6 +253,14 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
             <button type="button" class="btn" data-lock="mode" id="l-mode" title="Заблокировать навсегда до рестарта">🔓</button>
             <button type="button" class="btn" data-spin="mode" title="Реролл">🔄</button>
           </div>
+        </div>
+      </div>
+
+      <div class="card rounds" id="c-rounds">
+        <div class="info"><span class="title">🏁 Количество раундов</span><span class="val" id="r-rounds">—</span></div>
+        <div class="acts">
+          <button type="button" class="btn" data-lock="rounds" id="l-rounds" title="Заблокировать навсегда до рестарта">🔓</button>
+          <button type="button" class="btn" data-spin="rounds" title="Реролл">🔄</button>
         </div>
       </div>
 
@@ -312,15 +323,21 @@ document.addEventListener('DOMContentLoaded', function() {
   ];
 
   const slotIds = ['skin','pickaxe','glider','backpack','kicks','pet'];
-  const allIds = ['mode','chal','skin','pickaxe','glider','backpack','kicks','pet'];
+  const allIds = ['mode','rounds','chal','skin','pickaxe','glider','backpack','kicks','pet'];
   const mainItems = [{id:'skin',t:'🧍 Скин'},{id:'pickaxe',t:'⛏️ Кирка'},{id:'glider',t:'🪂 Дельтаплан'}];
   const extraItems = [{id:'backpack',t:'🎒 Бекпак'},{id:'kicks',t:'👟 Кроссовки'},{id:'pet',t:'🐾 Питомец'}];
 
-  const locks = {mode:false,chal:false};
+  const locks = {mode:false,rounds:false,chal:false};
   const timers = {};
   let availableLocks = 1;
   let sourceMode = 'num';
   let toastTimer = null;
+
+  function formatRounds(n) {
+    if (n === 1) return '1 раунд';
+    if (n >= 2 && n <= 4) return n + ' раунда';
+    return n + ' раундов';
+  }
 
   function showToast(msg) {
     const toast = document.getElementById('toast');
@@ -494,12 +511,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const b = document.getElementById('mode-img');
     b.style.background = m.bg;
     b.innerHTML =
-      '<svg width="100%" height="110" viewBox="0 0 400 110" preserveAspectRatio="none" style="position:absolute;inset:0;opacity:.22">' +
+      '<svg width="100%" height="105" viewBox="0 0 400 105" preserveAspectRatio="none" style="position:absolute;inset:0;opacity:.22">' +
         '<circle cx="340" cy="20" r="65" fill="#fff"/>' +
-        '<polygon points="0,110 120,30 240,110" fill="#000"/>' +
+        '<polygon points="0,105 120,30 240,105" fill="#000"/>' +
       '</svg>' +
       '<div style="position:relative;text-align:center">' +
-        '<div style="font-size:36px;line-height:1">' + m.ico + '</div>' +
+        '<div style="font-size:34px;line-height:1">' + m.ico + '</div>' +
         '<div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-top:6px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:6px">' + m.tag + '</div>' +
       '</div>';
   }
@@ -522,6 +539,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const m = modes[Math.floor(Math.random() * modes.length)];
         v.textContent = m.n;
         setModeVisual(m);
+      } else if (id === 'rounds') {
+        const rNum = Math.floor(Math.random() * 5) + 1;
+        v.textContent = formatRounds(rNum);
       } else if (id === 'chal') {
         const ch = pickChallenge();
         v.textContent = ch.n;
