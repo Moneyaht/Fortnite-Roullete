@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortnite Ultimate Roulette</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#090c10;color:#fff;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:20px}
+.app{background:#161b22;border:2px solid #30363d;border-radius:20px;padding:20px;width:100%;max-width:1260px;box-shadow:0 12px 40px rgba(0,0,0,.8)}
+.header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #30363d}
+h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#58a6ff}
+.top-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sub-btn{background:#21262d;color:#c9d1d9;border:1px solid #30363d;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.sub-btn:hover{border-color:#58a6ff;color:#fff}
+.mode-switch{display:flex;background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:3px;gap:3px}
+.ms-btn{background:transparent;color:#8b949e;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.ms-btn.active{background:#238636;color:#fff}
+
+.panel{display:none;background:#0d1117;padding:16px;border-radius:14px;border:1px solid #30363d;margin-bottom:16px}
+.panel.open{display:block}
+.settings-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.box{text-align:center}
+.box label{display:block;font-size:11px;color:#8b949e;margin-bottom:4px}
+.box input{width:100%;background:#161b22;border:1px solid #30363d;border-radius:6px;color:#fff;font-size:14px;font-weight:700;text-align:center;padding:5px}
+
+.custom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cbox{display:flex;flex-direction:column}
+.cbox label{font-size:12px;font-weight:700;color:#c9d1d9;margin-bottom:5px;display:flex;justify-content:space-between}
+.cbox label span{color:#8b949e;font-weight:400;font-size:11px}
+.cbox textarea{width:100%;height:96px;background:#161b22;border:1px solid #30363d;border-radius:8px;color:#fff;font-size:13px;padding:8px;resize:vertical;outline:none;line-height:1.35}
+.cbox textarea:focus{border-color:#58a6ff}
+.save-bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #21262d;gap:10px;flex-wrap:wrap}
+.save-hint{font-size:12px;color:#8b949e}
+.save-btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer}
+
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.col{background:#0d1117;border:1px solid #30363d;border-radius:16px;padding:14px;display:flex;flex-direction:column}
+.sec-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#8b949e;margin:0 0 12px;display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid #21262d}
+
+.card{background:#21262d;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid #58a6ff;margin-bottom:10px;transition:.2s}
+.card:last-child{margin-bottom:0}
+.card.locked{background:#1c2430;border-color:#f0883e!important;box-shadow:inset 0 0 12px rgba(240,136,62,.18)}
+.mode-card{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border-left:none;border:2px solid #30363d}
+.mode-card.locked{border-color:#f0883e!important}
+.mode-banner{height:110px;width:100%;display:flex;align-items:center;justify-content:center;position:relative;transition:.3s}
+.mode-bottom{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.skin{border-left-color:#58a6ff}.pickaxe{border-left-color:#a371f7}.glider{border-left-color:#3fb950}
+.backpack{border-left-color:#79c0ff}.kicks{border-left-color:#d29922}.pet{border-left-color:#ff7b72}
+.chal{border-left-color:#f85149;background:#241c21}
+.info{display:flex;flex-direction:column;max-width:68%;overflow:hidden}
+.title{font-size:11px;color:#8b949e;font-weight:700;text-transform:uppercase}
+.val{font-size:20px;font-weight:800;margin-top:2px;color:#fff;word-break:break-word;line-height:1.2}
+.mode-bottom .val,.chal .val{font-size:15px;line-height:1.25}
+.rolling .val{color:#8b949e;filter:blur(.6px)}
+@keyframes popDrop{0%{transform:scale(1.22);color:#58a6ff}60%{transform:scale(.95)}100%{transform:scale(1);color:#fff}}
+.dropped .val{animation:popDrop .36s ease}
+.acts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.btn{background:#30363d;color:#fff;border:none;border-radius:9px;width:35px;height:35px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn:hover{background:#484f58}
+.btn.active{background:#f0883e;color:#0d1117}
+.odds-btn{width:auto;padding:0 10px;font-size:11px;font-weight:700;background:#30363d;color:#ff7b72}
+.odds-list{margin:0;padding:0;list-style:none;font-size:13px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px}
+.odds-list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #21262d;gap:10px}
+.chance-badge{font-weight:800;padding:2px 7px;border-radius:6px;background:#21262d;white-space:nowrap}
+.spin-all{width:100%;margin-top:16px;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;cursor:pointer;box-shadow:0 4px 15px rgba(46,160,67,.4)}
+.spin-all:active{transform:scale(.99)}
+.spin-all:hover{filter:brightness(1.08)}
+
+@media(max-width:900px){
+  .columns{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:repeat(3,1fr)}
+  .custom-grid{grid-template-columns:1fr}
+  .odds-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>🎲 Fortnite Сет Рулетка</h1>
+    <div class="top-btns">
+      <div class="mode-switch">
+        <button type="button" class="ms-btn active" id="sw-num">🔢 По номерам</button>
+        <button type="button" class="ms-btn" id="sw-list">📝 По названиям</button>
+      </div>
+      <button type="button" class="sub-btn" data-panel="st">⚙️ Кол-во (номера)</button>
+      <button type="button" class="sub-btn" data-panel="custom">✏️ Вписать свои предметы</button>
+      <button type="button" class="sub-btn" data-panel="odds">📊 Шансы усложнений</button>
+    </div>
+  </div>
+
+  <div class="panel" id="st">
+    <div class="settings-grid">
+      <div class="box"><label>Скины</label><input type="number" id="max-skin" value="82" min="1"></div>
+      <div class="box"><label>Кирки</label><input type="number" id="max-pickaxe" value="41" min="1"></div>
+      <div class="box"><label>Дельтики</label><input type="number" id="max-glider" value="84" min="1"></div>
+      <div class="box"><label>Бекпаки</label><input type="number" id="max-backpack" value="100" min="1"></div>
+      <div class="box"><label>Кроссовки</label><input type="number" id="max-kicks" value="84" min="1"></div>
+      <div class="box"><label>Питомцы</label><input type="number" id="max-pet" value="31" min="1"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="custom">
+    <div class="custom-grid">
+      <div class="cbox">
+        <label>🧍 Скины <span id="cnt-skin">0 шт.</span></label>
+        <textarea id="list-skin" placeholder="Каждый скин с новой строки или через запятую:&#10;Аура&#10;Кристалл&#10;Мидас"></textarea>
+      </div>
+      <div class="cbox">
+        <label>⛏️ Кирки <span id="cnt-pickaxe">0 шт.</span></label>
+        <textarea id="list-pickaxe" placeholder="Например:&#10;Звёздный жезл&#10;Ледоруб&#10;Жнец"></textarea>
+      </div>
+      <div class="cbox">
+        <label>🪂 Дельтапланы <span id="cnt-glider">0 шт.</span></label>
+        <textarea id="list-glider" placeholder="Например:&#10;Зонтик победы&#10;Акула"></textarea>
+      </div>
+      <div class="cbox">
+        <label>🎒 Бекпаки <span id="cnt-backpack">0 шт.</span></label>
+        <textarea id="list-backpack" placeholder="Например:&#10;Без бекпака&#10;Щит Чёрного рыцаря"></textarea>
+      </div>
+      <div class="cbox">
+        <label>👟 Кроссовки <span id="cnt-kicks">0 шт.</span></label>
+        <textarea id="list-kicks" placeholder="Например:&#10;Без кроссовок&#10;Air Jordan 1"></textarea>
+      </div>
+      <div class="cbox">
+        <label>🐾 Питомцы <span id="cnt-pet">0 шт.</span></label>
+        <textarea id="list-pet" placeholder="Например:&#10;Без питомца&#10;Бонси"></textarea>
+      </div>
+    </div>
+    <div class="save-bar">
+      <span class="save-hint">💡 Вписывай предметы <b>с новой строки</b> или <b>через запятую</b>.</span>
+      <button type="button" class="save-btn" id="btn-save-lists">💾 Сохранить и переключиться на названия</button>
+    </div>
+  </div>
+
+  <div class="panel" id="odds">
+    <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#ff7b72">🎯 Виды и шансы усложнений на катку:</div>
+    <ul class="odds-list" id="odds-ul"></ul>
+  </div>
+
+  <div class="columns">
+    <div class="col">
+      <div class="sec-title">🎮 1. Режим и усложнение</div>
+      <div class="card mode-card" id="c-mode">
+        <div class="mode-banner" id="mode-img"></div>
+        <div class="mode-bottom">
+          <div class="info"><span class="title">Режим на катку</span><span class="val" id="r-mode">—</span></div>
+          <div class="acts">
+            <button type="button" class="btn" data-lock="mode" id="l-mode" title="Заблокировать">🔓</button>
+            <button type="button" class="btn" data-spin="mode" title="Реролл">🔄</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chal" id="c-chal">
+        <div class="info"><span class="title">🔥 Усложнение (<span id="chal-prob">—</span>)</span><span class="val" id="r-chal">—</span></div>
+        <div class="acts">
+          <button type="button" class="btn odds-btn" data-panel="odds" title="Шансы">📊</button>
+          <button type="button" class="btn" data-lock="chal" id="l-chal" title="Заблокировать">🔓</button>
+          <button type="button" class="btn" data-spin="chal" title="Реролл">🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-title">⚔️ 2. Основное</div>
+      <div id="sec-main"></div>
+    </div>
+
+    <div class="col">
+      <div class="sec-title">🎒 3. Дополнительно</div>
+      <div id="sec-extra"></div>
+    </div>
+  </div>
+
+  <button type="button" class="spin-all" id="btn-spin-all">🎰 Крутить незаблокированное</button>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const modes = [
+    {n:"Королевская битва (Стройка)",bg:"linear-gradient(135deg,#1e3c72,#2a5298)",ico:"🏗️",tag:"BATTLE ROYALE"},
+    {n:"Нулевая высота (Zero Build)",bg:"linear-gradient(135deg,#0f2027,#2c5364)",ico:"🛡️",tag:"ZERO BUILD"},
+    {n:"Перезарядка (Reload)",bg:"linear-gradient(135deg,#4b134f,#c94b4b)",ico:"⚡",tag:"RELOAD"},
+    {n:"Перезарядка: Нулевая высота",bg:"linear-gradient(135deg,#3a1c71,#d76d77)",ico:"⚡🛡️",tag:"RELOAD ZB"},
+    {n:"Fortnite Как раньше (OG)",bg:"linear-gradient(135deg,#11998e,#38ef7d)",ico:"🏝️",tag:"CHAPTER 1 OG"},
+    {n:"Рейтинговая КБ (Ranked)",bg:"linear-gradient(135deg,#8e2de2,#4a00e0)",ico:"👑",tag:"RANKED BR"},
+    {n:"Рейтинговая Нулевая высота",bg:"linear-gradient(135deg,#b24592,#f15f79)",ico:"🏆",tag:"RANKED ZB"},
+    {n:"Командная потасовка",bg:"linear-gradient(135deg,#c31432,#240b36)",ico:"⚔️",tag:"TEAM RUMBLE"},
+    {n:"Творческий / Box Fights",bg:"linear-gradient(135deg,#f7971e,#ffd200)",ico:"📦",tag:"CREATIVE"}
+  ];
+
+  const challenges = [
+    {n:"Без усложнений (Обычная игра)",p:25,c:"#3fb950"},
+    {n:"Только серое и зелёное оружие",p:18,c:"#58a6ff"},
+    {n:"Без хила (только щиты или наоборот)",p:15,c:"#79c0ff"},
+    {n:"Только один тип оружия (напр. ПП)",p:14,c:"#a371f7"},
+    {n:"Без машин и мобильности (пешком)",p:12,c:"#d29922"},
+    {n:"Максимум 2 слота в инвентаре",p:10,c:"#f0883e"},
+    {n:"Лут только с врагов (1-й килл киркой)",p:6,c:"#f85149"}
+  ];
+
+  const slotIds = ['skin','pickaxe','glider','backpack','kicks','pet'];
+  const mainItems = [{id:'skin',t:'🧍 Скин'},{id:'pickaxe',t:'⛏️ Кирка'},{id:'glider',t:'🪂 Дельтаплан'}];
+  const extraItems = [{id:'backpack',t:'🎒 Бекпак'},{id:'kicks',t:'👟 Кроссовки'},{id:'pet',t:'🐾 Питомец'}];
+  const locks = {mode:false,chal:false};
+  const timers = {};
+  let sourceMode = 'num';
+
+  function renderCards(list, elId) {
+    const el = document.getElementById(elId);
+    list.forEach(function(i) {
+      locks[i.id] = false;
+      const div = document.createElement('div');
+      div.className = 'card ' + i.id;
+      div.id = 'c-' + i.id;
+      div.innerHTML =
+        '<div class="info"><span class="title">' + i.t + '</span><span class="val" id="r-' + i.id + '">—</span></div>' +
+        '<div class="acts">' +
+          '<button type="button" class="btn" data-lock="' + i.id + '" id="l-' + i.id + '" title="Заблокировать">🔓</button>' +
+          '<button type="button" class="btn" data-spin="' + i.id + '" title="Реролл">🔄</button>' +
+        '</div>';
+      el.appendChild(div);
+    });
+  }
+
+  renderCards(mainItems, 'sec-main');
+  renderCards(extraItems, 'sec-extra');
+
+  const ul = document.getElementById('odds-ul');
+  challenges.forEach(function(ch) {
+    const li = document.createElement('li');
+    li.innerHTML = '<span>' + ch.n + '</span><span class="chance-badge" style="color:' + ch.c + '">' + ch.p + '%</span>';
+    ul.appendChild(li);
+  });
+
+  function parseList(id) {
+    const raw = document.getElementById('list-' + id).value;
+    return raw.split(/[\n,]+/).map(function(s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function updateCounts() {
+    slotIds.forEach(function(id) {
+      document.getElementById('cnt-' + id).textContent = parseList(id).length + ' шт.';
+    });
+  }
+
+  function saveCustomLists(switchToList) {
+    const data = {};
+    slotIds.forEach(function(id) {
+      data[id] = document.getElementById('list-' + id).value;
+    });
+    try { window.localStorage.setItem('fn_roulette_lists', JSON.stringify(data)); } catch (e) {}
+    updateCounts();
+    if (switchToList) {
+      setSource('list');
+      document.getElementById('custom').classList.remove('open');
+    }
+  }
+
+  function loadCustomLists() {
+    try {
+      const saved = window.localStorage.getItem('fn_roulette_lists');
+      if (saved) {
+        const data = JSON.parse(saved);
+        slotIds.forEach(function(id) {
+          if (data[id]) document.getElementById('list-' + id).value = data[id];
+        });
+      }
+    } catch (e) {}
+    slotIds.forEach(function(id) {
+      document.getElementById('list-' + id).addEventListener('input', function() {
+        updateCounts();
+        saveCustomLists(false);
+      });
+    });
+    updateCounts();
+  }
+
+  function setSource(mode) {
+    sourceMode = mode;
+    document.getElementById('sw-num').classList.toggle('active', mode === 'num');
+    document.getElementById('sw-list').classList.toggle('active', mode === 'list');
+    spinAll();
+  }
+
+  function tglPanel(id) {
+    const p = document.getElementById(id);
+    const wasOpen = p.classList.contains('open');
+    document.querySelectorAll('.panel').forEach(function(x) { x.classList.remove('open'); });
+    if (!wasOpen) p.classList.add('open');
+  }
+
+  function tgl(id) {
+    locks[id] = !locks[id];
+    document.getElementById('c-' + id).classList.toggle('locked', locks[id]);
+    const b = document.getElementById('l-' + id);
+    b.classList.toggle('active', locks[id]);
+    b.textContent = locks[id] ? '🔒' : '🔓';
+  }
+
+  function pickChallenge() {
+    let r = Math.random() * 100, acc = 0;
+    for (let k = 0; k < challenges.length; k++) {
+      acc += challenges[k].p;
+      if (r <= acc) return challenges[k];
+    }
+    return challenges[0];
+  }
+
+  function setModeVisual(m) {
+    const b = document.getElementById('mode-img');
+    b.style.background = m.bg;
+    b.innerHTML =
+      '<svg width="100%" height="110" viewBox="0 0 400 110" preserveAspectRatio="none" style="position:absolute;inset:0;opacity:.22">' +
+        '<circle cx="340" cy="20" r="65" fill="#fff"/>' +
+        '<polygon points="0,110 120,30 240,110" fill="#000"/>' +
+      '</svg>' +
+      '<div style="position:relative;text-align:center">' +
+        '<div style="font-size:36px;line-height:1">' + m.ico + '</div>' +
+        '<div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-top:6px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:6px">' + m.tag + '</div>' +
+      '</div>';
+  }
+
+  function spin(id, force) {
+    if (locks[id] && !force) return;
+    const c = document.getElementById('c-' + id);
+    const v = document.getElementById('r-' + id);
+    clearTimeout(timers[id]);
+    c.classList.remove('dropped');
+    c.classList.add('rolling');
+    let s = 0;
+
+    function show() {
+      if (id === 'mode') {
+        const m = modes[Math.floor(Math.random() * modes.length)];
+        v.textContent = m.n;
+        setModeVisual(m);
+      } else if (id === 'chal') {
+        const ch = pickChallenge();
+        v.textContent = ch.n;
+        const prob = document.getElementById('chal-prob');
+        prob.textContent = 'шанс ' + ch.p + '%';
+        prob.style.color = ch.c;
+      } else {
+        if (sourceMode === 'list') {
+          const arr = parseList(id);
+          v.textContent = arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : '(список пуст)';
+        } else {
+          const m = parseInt(document.getElementById('max-' + id).value, 10) || 1;
+          v.textContent = '#' + (Math.floor(Math.random() * Math.max(1, m)) + 1);
+        }
+      }
+    }
+
+    function tick() {
+      show();
+      s++;
+      if (s < 14) {
+        timers[id] = setTimeout(tick, 28 + Math.pow(s, 1.8) * 3);
+      } else {
+        show();
+        c.classList.remove('rolling');
+        void c.offsetWidth;
+        c.classList.add('dropped');
+      }
+    }
+    tick();
+  }
+
+  function spinAll() {
+    ['mode','chal','skin','pickaxe','glider','backpack','kicks','pet'].forEach(function(id, idx) {
+      if (!locks[id]) setTimeout(function() { spin(id, false); }, idx * 65);
+    });
+  }
+
+  document.body.addEventListener('click', function(e) {
+    const panelBtn = e.target.closest('[data-panel]');
+    if (panelBtn) { tglPanel(panelBtn.getAttribute('data-panel')); return; }
+
+    const lockBtn = e.target.closest('[data-lock]');
+    if (lockBtn) { tgl(lockBtn.getAttribute('data-lock')); return; }
+
+    const spinBtn = e.target.closest('[data-spin]');
+    if (spinBtn) { spin(spinBtn.getAttribute('data-spin'), true); return; }
+  });
+
+  document.getElementById('sw-num').addEventListener('click', function() { setSource('num'); });
+  document.getElementById('sw-list').addEventListener('click', function() { setSource('list'); });
+  document.getElementById('btn-save-lists').addEventListener('click', function() { saveCustomLists(true); });
+  document.getElementById('btn-spin-all').addEventListener('click', spinAll);
+
+  loadCustomLists();
+  spinAll();
+});
+</script>
+</body>
+</html>
