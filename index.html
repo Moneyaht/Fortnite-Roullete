@@ -360,6 +360,35 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   .bottom-controls{flex-direction:column}
   .restart-btn{padding:14px}
 }
+
+.session-tools{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:16px}
+.feature-panel{background:#0d1117;border:1px solid #30363d;border-radius:14px;padding:14px;min-width:0}
+.feature-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#58a6ff;margin:0 0 10px}
+.session-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat-box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;text-align:center}
+.stat-label{font-size:10px;color:#8b949e;text-transform:uppercase;font-weight:700}
+.stat-value{font-size:20px;font-weight:800;margin-top:4px;color:#fff;font-variant-numeric:tabular-nums}
+.feature-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.feature-btn{background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.feature-btn:hover{border-color:#58a6ff}
+.feature-btn.green{background:#238636;border-color:#238636;color:#fff}
+.feature-btn:disabled{opacity:.4;cursor:not-allowed}
+.exchange-result{margin-top:10px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;font-size:12px;line-height:1.5;color:#c9d1d9;min-height:42px}
+.history-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:300px;overflow:auto}
+.history-item{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;min-width:0}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.history-name{font-size:11px;font-weight:800;color:#c9d1d9}
+.history-lines{font-size:11px;color:#8b949e;line-height:1.5;overflow-wrap:anywhere}
+.history-star{border:0;background:transparent;color:#8b949e;font-size:17px;cursor:pointer;padding:0 3px}
+.history-star.saved{color:#f2cc60}
+.history-empty{grid-column:1/-1;color:#8b949e;font-size:12px;text-align:center;padding:18px}
+.history-tabs{display:flex;gap:6px;margin-bottom:9px}
+.history-tab{background:#21262d;border:1px solid #30363d;color:#8b949e;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.history-tab.active{background:#1f6feb;color:#fff;border-color:#1f6feb}
+.player-inputs{display:flex;gap:8px;flex-wrap:wrap}
+.player-inputs input{min-width:0;flex:1;background:#161b22;border:1px solid #30363d;border-radius:8px;color:#fff;padding:8px;font-size:12px}
+@media(max-width:900px){.session-tools{grid-template-columns:1fr}.history-list{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -563,6 +592,38 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   <div class="bottom-controls">
     <button type="button" class="spin-all" id="btn-spin-all">🎰 Крутить</button>
     <button type="button" class="restart-btn" id="btn-restart" title="Снять все блоки и начать заново">🔄 Рестарт</button>
+  </div>
+
+  <div class="session-tools">
+    <section class="feature-panel">
+      <h2 class="feature-title">⏱️ Сессия</h2>
+      <div class="session-stats">
+        <div class="stat-box"><div class="stat-label">Время</div><div class="stat-value" id="session-time">00:00:00</div></div>
+        <div class="stat-box"><div class="stat-label">Каток</div><div class="stat-value" id="session-games">0</div></div>
+        <div class="stat-box"><div class="stat-label">Побед</div><div class="stat-value" id="session-wins">0</div></div>
+      </div>
+      <div class="feature-actions">
+        <button type="button" class="feature-btn green" id="btn-add-win">👑 + Победа</button>
+        <button type="button" class="feature-btn" id="btn-reset-session">↺ Сбросить сессию</button>
+      </div>
+      <h2 class="feature-title" style="margin-top:16px">🔄 Обмен с тиммейтом</h2>
+      <div class="player-inputs">
+        <input id="player-one" maxlength="24" value="Игрок 1" aria-label="Имя первого игрока">
+        <input id="player-two" maxlength="24" value="Игрок 2" aria-label="Имя второго игрока">
+      </div>
+      <div class="feature-actions">
+        <button type="button" class="feature-btn green" id="btn-exchange">🎲 Случайный обмен</button>
+      </div>
+      <div class="exchange-result" id="exchange-result">Нажмите кнопку, чтобы получить случайное событие обмена.</div>
+    </section>
+    <section class="feature-panel">
+      <h2 class="feature-title">📚 История сетов и избранное</h2>
+      <div class="history-tabs">
+        <button type="button" class="history-tab active" id="tab-history">Последние 15</button>
+        <button type="button" class="history-tab" id="tab-favorites">⭐ Избранное</button>
+      </div>
+      <div class="history-list" id="history-list"><div class="history-empty">История появится после первой полной прокрутки.</div></div>
+    </section>
   </div>
 </div>
 
@@ -889,7 +950,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     availableLocks = 1;
     updateLockUI();
-    spinAll(false);
+    spinAll(false, false);
     showToast('Рестарт выполнен: все блоки сняты, доступен 1 новый блок!');
   }
 
@@ -940,7 +1001,7 @@ document.addEventListener('DOMContentLoaded', function() {
     sourceMode = mode;
     document.getElementById('sw-num').classList.toggle('active', mode === 'num');
     document.getElementById('sw-list').classList.toggle('active', mode === 'list');
-    spinAll(false);
+    spinAll(false, false);
   }
 
   function tglPanel(id) {
@@ -1067,7 +1128,7 @@ document.addEventListener('DOMContentLoaded', function() {
     tick();
   }
 
-  function spinAll(grantBlock) {
+  function spinAll(grantBlock, countAsGame) {
     const activeIds = getActiveIds();
     const unlockedIds = activeIds.filter(function(id) { return !locks[id]; });
     if (unlockedIds.length === 0) {
@@ -1086,7 +1147,175 @@ document.addEventListener('DOMContentLoaded', function() {
     unlockedIds.forEach(function(id, idx) {
       setTimeout(function() { spin(id, false); }, idx * 65);
     });
+
+    if (countAsGame) {
+      clearTimeout(snapshotTimer);
+      snapshotTimer = setTimeout(function() {
+        sessionGames++;
+        updateSessionDisplay();
+        saveSetToHistory();
+      }, 4500);
+    }
   }
+
+
+  // Дополнительные функции: история сетов, избранное, обмен и статистика сессии.
+  const HISTORY_KEY = 'fn_roulette_history_v1';
+  const FAVORITES_KEY = 'fn_roulette_favorites_v1';
+  let setHistory = [];
+  let favoriteSets = [];
+  let historyView = 'history';
+  let sessionStartedAt = Date.now();
+  let sessionElapsedBeforePause = 0;
+  let sessionGames = 0;
+  let sessionWins = 0;
+  let snapshotTimer = null;
+
+  function readStoredArray(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(value) ? value : [];
+    } catch (e) { return []; }
+  }
+
+  function saveStoredArray(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function getCurrentSet() {
+    const ids = getActiveIds();
+    const result = {};
+    ids.forEach(function(id) {
+      const node = document.getElementById('r-' + id);
+      if (node && node.textContent && node.textContent !== '—') {
+        result[id] = node.textContent;
+      }
+    });
+    return result;
+  }
+
+  function renderHistory() {
+    const host = document.getElementById('history-list');
+    const items = historyView === 'favorites' ? favoriteSets : setHistory;
+    document.getElementById('tab-history').classList.toggle('active', historyView === 'history');
+    document.getElementById('tab-favorites').classList.toggle('active', historyView === 'favorites');
+    host.innerHTML = '';
+    if (!items.length) {
+      host.innerHTML = '<div class="history-empty">' +
+        (historyView === 'favorites' ? 'Пока нет избранных сетов. Нажмите ⭐ у понравившегося результата.' : 'История появится после первой полной прокрутки.') +
+        '</div>';
+      return;
+    }
+    items.forEach(function(item) {
+      const card = document.createElement('div');
+      card.className = 'history-item';
+      const head = document.createElement('div');
+      head.className = 'history-head';
+      const name = document.createElement('span');
+      name.className = 'history-name';
+      name.textContent = new Date(item.createdAt).toLocaleString('ru-RU');
+      const star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'history-star' + (favoriteSets.some(function(f) { return f.id === item.id; }) ? ' saved' : '');
+      star.textContent = favoriteSets.some(function(f) { return f.id === item.id; }) ? '★' : '☆';
+      star.title = 'Добавить или убрать из избранного';
+      star.addEventListener('click', function() { toggleFavorite(item); });
+      head.appendChild(name);
+      head.appendChild(star);
+      const lines = document.createElement('div');
+      lines.className = 'history-lines';
+      Object.keys(item.values || {}).forEach(function(key) {
+        const line = document.createElement('div');
+        line.textContent = (historyLabels[key] || key) + ': ' + item.values[key];
+        lines.appendChild(line);
+      });
+      card.appendChild(head);
+      card.appendChild(lines);
+      host.appendChild(card);
+    });
+  }
+
+  const historyLabels = {
+    mode:'Режим', squad:'Команда', rounds:'Раунды', chal:'Усложнение',
+    chal2:'Усложнение #2', weapon:'Тип оружия', skin:'Скин',
+    backpack:'Бекпак', pickaxe:'Кирка', glider:'Дельтаплан',
+    contrail:'След падения', kicks:'Кроссовки', pet:'Питомец', wrap:'Обёртка'
+  };
+
+  function toggleFavorite(item) {
+    const index = favoriteSets.findIndex(function(f) { return f.id === item.id; });
+    if (index >= 0) favoriteSets.splice(index, 1);
+    else favoriteSets.unshift(item);
+    saveStoredArray(FAVORITES_KEY, favoriteSets);
+    renderHistory();
+  }
+
+  function saveSetToHistory() {
+    const values = getCurrentSet();
+    if (!Object.keys(values).length) return;
+    setHistory.unshift({id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7), createdAt: Date.now(), values: values});
+    setHistory = setHistory.slice(0, 15);
+    saveStoredArray(HISTORY_KEY, setHistory);
+    renderHistory();
+  }
+
+  function updateSessionDisplay() {
+    const seconds = Math.floor((sessionElapsedBeforePause + (Date.now() - sessionStartedAt)) / 1000);
+    const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+    const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    document.getElementById('session-time').textContent = h + ':' + m + ':' + s;
+    document.getElementById('session-games').textContent = sessionGames;
+    document.getElementById('session-wins').textContent = sessionWins;
+  }
+
+  function resetSession() {
+    sessionStartedAt = Date.now();
+    sessionElapsedBeforePause = 0;
+    sessionGames = 0;
+    sessionWins = 0;
+    updateSessionDisplay();
+  }
+
+  function triggerTeamExchange() {
+    const players = [
+      (document.getElementById('player-one').value || 'Игрок 1').trim(),
+      (document.getElementById('player-two').value || 'Игрок 2').trim()
+    ];
+    const values = getCurrentSet();
+    const available = Object.keys(values).filter(function(key) {
+      return key !== 'mode' && key !== 'squad' && key !== 'rounds' && values[key] && values[key] !== '(список пуст)';
+    });
+    const output = document.getElementById('exchange-result');
+    if (!available.length) {
+      output.textContent = 'Сначала прокрутите рулетку, чтобы появились предметы для обмена.';
+      return;
+    }
+    const key = available[Math.floor(Math.random() * available.length)];
+    const from = Math.floor(Math.random() * 2);
+    const to = 1 - from;
+    output.textContent = players[from] + ' отдаёт ' + players[to] + ' свой результат: ' +
+      (historyLabels[key] || key) + ' — «' + values[key] + '».';
+  }
+
+  setHistory = readStoredArray(HISTORY_KEY).slice(0, 15);
+  favoriteSets = readStoredArray(FAVORITES_KEY);
+  renderHistory();
+  updateSessionDisplay();
+  setInterval(updateSessionDisplay, 1000);
+  document.getElementById('btn-add-win').addEventListener('click', function() {
+    sessionWins++;
+    updateSessionDisplay();
+  });
+  document.getElementById('btn-reset-session').addEventListener('click', resetSession);
+  document.getElementById('btn-exchange').addEventListener('click', triggerTeamExchange);
+  document.getElementById('tab-history').addEventListener('click', function() {
+    historyView = 'history'; renderHistory();
+  });
+  document.getElementById('tab-favorites').addEventListener('click', function() {
+    historyView = 'favorites'; renderHistory();
+  });
+
 
   document.body.addEventListener('click', function(e) {
     const panelBtn = e.target.closest('[data-panel]');
@@ -1102,7 +1331,7 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('sw-num').addEventListener('click', function() { setSource('num'); });
   document.getElementById('sw-list').addEventListener('click', function() { setSource('list'); });
   document.getElementById('btn-save-lists').addEventListener('click', function() { saveCustomLists(true); });
-  document.getElementById('btn-spin-all').addEventListener('click', function() { spinAll(true); });
+  document.getElementById('btn-spin-all').addEventListener('click', function() { spinAll(true, true); });
   document.getElementById('btn-restart').addEventListener('click', restartAll);
 
   loadCustomLists();
