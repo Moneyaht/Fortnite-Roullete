@@ -19,12 +19,11 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 
 .panel{display:none;background:#0d1117;padding:16px;border-radius:14px;border:1px solid #30363d;margin-bottom:16px}
 .panel.open{display:block}
-.settings-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.settings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .box{text-align:center}
 .box label{display:block;font-size:11px;color:#8b949e;margin-bottom:4px}
 .box input{width:100%;background:#161b22;border:1px solid #30363d;border-radius:6px;color:#fff;font-size:14px;font-weight:700;text-align:center;padding:5px}
 
-/* Настройки и галочки */
 .settings-section-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#58a6ff;margin:14px 0 8px}
 .settings-section-title:first-child{margin-top:0}
 .toggle-row{
@@ -38,7 +37,9 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   gap:12px;
   cursor:pointer;
   transition:.2s;
+  margin-bottom:8px;
 }
+.toggle-row:last-of-type{margin-bottom:0}
 .toggle-row:hover{border-color:#58a6ff}
 .toggle-info{display:flex;flex-direction:column;gap:2px}
 .toggle-title{font-size:13px;font-weight:700;color:#fff}
@@ -51,7 +52,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   flex-shrink:0;
 }
 
-.custom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.custom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .cbox{display:flex;flex-direction:column}
 .cbox label{font-size:12px;font-weight:700;color:#c9d1d9;margin-bottom:5px;display:flex;justify-content:space-between}
 .cbox label span{color:#8b949e;font-weight:400;font-size:11px}
@@ -66,7 +67,6 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .odds-col-title.purple{color:#d2a8ff}
 .odds-col-title.cyan{color:#79c0ff}
 
-/* Сетка всех режимов во вкладке */
 .modes-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -109,8 +109,8 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .mode-card.locked{border-color:#f0883e!important}
 .mode-banner{height:105px;width:100%;display:flex;align-items:center;justify-content:center;position:relative;transition:.3s}
 .mode-bottom{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-.skin{border-left-color:#58a6ff}.pickaxe{border-left-color:#a371f7}.glider{border-left-color:#3fb950}
-.backpack{border-left-color:#79c0ff}.kicks{border-left-color:#d29922}.pet{border-left-color:#ff7b72}
+.skin{border-left-color:#58a6ff}.backpack{border-left-color:#79c0ff}.pickaxe{border-left-color:#a371f7}.glider{border-left-color:#3fb950}
+.contrail{border-left-color:#38bdf8}.kicks{border-left-color:#d29922}.pet{border-left-color:#ff7b72}.wrap{border-left-color:#2dd4bf}
 .chal{border-left-color:#f85149;background:#241c21}
 .chal2{border-left-color:#ff7b72;background:#281a22;display:none;animation:fadeInCard .25s ease}
 .chal2.visible{display:flex}
@@ -118,7 +118,6 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 .rounds{border-left-color:#39d353;background:#182420}
 .squad{border-left-color:#38bdf8;background:#16222c}
 
-/* Карточка типа оружия с замком-оверлеем */
 .weapon-card{
   border-left-color:#bc8cff;
   background:linear-gradient(135deg,#251e35,#1e1b29);
@@ -167,7 +166,6 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 }
 .seal-text b{color:#d2a8ff}
 
-/* Анимация срыва и падения замка вниз */
 @keyframes lockBreakDrop{
   0%{
     transform:translateY(0) rotate(0deg) scale(1);
@@ -354,7 +352,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
 
 @media(max-width:900px){
   .columns{grid-template-columns:1fr}
-  .settings-grid{grid-template-columns:repeat(3,1fr)}
+  .settings-grid{grid-template-columns:repeat(2,1fr)}
   .custom-grid{grid-template-columns:1fr}
   .odds-split{grid-template-columns:1fr}
   .modes-grid{grid-template-columns:1fr}
@@ -383,7 +381,7 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
   </div>
 
   <div class="panel" id="st">
-    <div class="settings-section-title">🔥 Режимы усложнений</div>
+    <div class="settings-section-title">🔥 Режимы усложнений и оружия</div>
     <label class="toggle-row" for="chk-second-chal">
       <div class="toggle-info">
         <span class="toggle-title">Второе усложнение на катку (2 челленджа одновременно)</span>
@@ -392,18 +390,28 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
       <input type="checkbox" class="toggle-check" id="chk-second-chal">
     </label>
 
+    <label class="toggle-row" for="chk-always-weapon">
+      <div class="toggle-info">
+        <span class="toggle-title">🔫 Крутить тип оружия всегда (вне усложнения)</span>
+        <span class="toggle-desc">Снимает замок с карточки «Тип оружия» в основном разделе, чтобы класс оружия крутился в каждой катке независимо от челленджа</span>
+      </div>
+      <input type="checkbox" class="toggle-check" id="chk-always-weapon">
+    </label>
+
     <div class="settings-section-title">🔢 Количество предметов в шкафчике (для режима «По номерам»)</div>
     <div class="settings-grid">
       <div class="box"><label>Скины</label><input type="number" id="max-skin" value="82" min="1"></div>
+      <div class="box"><label>Бекпаки</label><input type="number" id="max-backpack" value="100" min="1"></div>
       <div class="box"><label>Кирки</label><input type="number" id="max-pickaxe" value="41" min="1"></div>
       <div class="box"><label>Дельтики</label><input type="number" id="max-glider" value="84" min="1"></div>
-      <div class="box"><label>Бекпаки</label><input type="number" id="max-backpack" value="100" min="1"></div>
+      <div class="box"><label>Следы падения</label><input type="number" id="max-contrail" value="26" min="1"></div>
       <div class="box"><label>Кроссовки</label><input type="number" id="max-kicks" value="84" min="1"></div>
       <div class="box"><label>Питомцы</label><input type="number" id="max-pet" value="31" min="1"></div>
+      <div class="box"><label>Обёртки</label><input type="number" id="max-wrap" value="100" min="1"></div>
     </div>
 
     <div class="extra-chance-box">
-      <span>🎒 Шанс выпадения пустого слота в разделе <b>«Дополнительно»</b> (без «Бекпака», без «Кроссовок», без «Питомца»):</span>
+      <span>🎒 Шанс выпадения пустого слота для <b>Бекпака</b> и раздела <b>«Дополнительно»</b> (без «Бекпака», без «Следа падения», без «Кроссовок», без «Питомца», без «Обёртки»):</span>
       <div style="display:flex;align-items:center;gap:6px">
         <input type="number" id="empty-extra-chance" value="25" min="0" max="100">
         <b>%</b>
@@ -418,6 +426,10 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
         <textarea id="list-skin" placeholder="Каждый скин с новой строки или через запятую:&#10;Аура&#10;Кристалл&#10;Мидас"></textarea>
       </div>
       <div class="cbox">
+        <label>🎒 Бекпаки <span id="cnt-backpack">0 шт.</span></label>
+        <textarea id="list-backpack" placeholder="Например:&#10;Щит Чёрного рыцаря&#10;Крылья любви"></textarea>
+      </div>
+      <div class="cbox">
         <label>⛏️ Кирки <span id="cnt-pickaxe">0 шт.</span></label>
         <textarea id="list-pickaxe" placeholder="Например:&#10;Звёздный жезл&#10;Ледоруб&#10;Жнец"></textarea>
       </div>
@@ -426,8 +438,8 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
         <textarea id="list-glider" placeholder="Например:&#10;Зонтик победы&#10;Акула"></textarea>
       </div>
       <div class="cbox">
-        <label>🎒 Бекпаки <span id="cnt-backpack">0 шт.</span></label>
-        <textarea id="list-backpack" placeholder="Например:&#10;Щит Чёрного рыцаря&#10;Крылья любви"></textarea>
+        <label>🌠 Следы падения <span id="cnt-contrail">0 шт.</span></label>
+        <textarea id="list-contrail" placeholder="Например:&#10;Молнии&#10;Звёздная пыль&#10;Пламя"></textarea>
       </div>
       <div class="cbox">
         <label>👟 Кроссовки <span id="cnt-kicks">0 шт.</span></label>
@@ -436,6 +448,10 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
       <div class="cbox">
         <label>🐾 Питомцы <span id="cnt-pet">0 шт.</span></label>
         <textarea id="list-pet" placeholder="Например:&#10;Бонси&#10;Хамелеон"></textarea>
+      </div>
+      <div class="cbox">
+        <label>🎨 Обёртки на оружие <span id="cnt-wrap">0 шт.</span></label>
+        <textarea id="list-wrap" placeholder="Например:&#10;Буги-вуги&#10;Чёрная слизь&#10;Магма"></textarea>
       </div>
     </div>
     <div class="save-bar">
@@ -459,9 +475,9 @@ h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#
         <ul class="odds-list" id="odds-ul"></ul>
       </div>
       <div>
-        <div class="odds-col-title purple">🔫 Шансы типов оружия (при усложнении):</div>
+        <div class="odds-col-title purple">🔫 Шансы типов оружия:</div>
         <ul class="odds-list" id="weapon-odds-ul"></ul>
-        <div class="odds-col-title cyan" style="margin-top:14px">🎒 Шансы пустого слота (Дополнительно):</div>
+        <div class="odds-col-title cyan" style="margin-top:14px">🎒 Шансы пустого слота (Бекпак и Дополнительно):</div>
         <ul class="odds-list" id="extra-odds-ul"></ul>
       </div>
     </div>
@@ -602,15 +618,27 @@ document.addEventListener('DOMContentLoaded', function() {
     {n:"🚀 Специальное",p:6,c:"#f85149"}
   ];
 
-  const slotIds = ['skin','pickaxe','glider','backpack','kicks','pet'];
-  const extraSlotGenitive = {
+  const slotIds = ['skin','backpack','pickaxe','glider','contrail','kicks','pet','wrap'];
+  const optionalSlotGenitive = {
     backpack: 'Бекпака',
+    contrail: 'Следа падения',
     kicks: 'Кроссовок',
-    pet: 'Питомца'
+    pet: 'Питомца',
+    wrap: 'Обёртки'
   };
-  const baseIds = ['mode','squad','rounds','chal','skin','pickaxe','glider','backpack','kicks','pet'];
-  const mainItems = [{id:'skin',t:'🧍 Скин'},{id:'pickaxe',t:'⛏️ Кирка'},{id:'glider',t:'🪂 Дельтаплан'}];
-  const extraItems = [{id:'backpack',t:'🎒 Бекпак'},{id:'kicks',t:'👟 Кроссовки'},{id:'pet',t:'🐾 Питомец'}];
+  const baseIds = ['mode','squad','rounds','chal','skin','backpack','pickaxe','glider','contrail','kicks','pet','wrap'];
+  const mainItems = [
+    {id:'skin',t:'🧍 Скин'},
+    {id:'backpack',t:'🎒 Бекпак'},
+    {id:'pickaxe',t:'⛏️ Кирка'},
+    {id:'glider',t:'🪂 Дельтаплан'}
+  ];
+  const extraItems = [
+    {id:'contrail',t:'🌠 След падения'},
+    {id:'kicks',t:'👟 Кроссовки'},
+    {id:'pet',t:'🐾 Питомец'},
+    {id:'wrap',t:'🎨 Обёртка на оружие'}
+  ];
 
   const locks = {mode:false,squad:false,rounds:false,chal:false,chal2:false,weapon:false};
   const timers = {};
@@ -620,6 +648,7 @@ document.addEventListener('DOMContentLoaded', function() {
   let isWeaponUnlocked = false;
   let fallAnimTimer = null;
   let secondChalEnabled = false;
+  let alwaysWeaponEnabled = false;
   let currentChal1 = "";
   let currentChal2 = "";
 
@@ -635,7 +664,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function checkWeaponCondition() {
-    const hasSingleWeapon = (currentChal1 === SINGLE_WEAPON_CHAL) || (secondChalEnabled && currentChal2 === SINGLE_WEAPON_CHAL);
+    const hasSingleWeapon = alwaysWeaponEnabled || (currentChal1 === SINGLE_WEAPON_CHAL) || (secondChalEnabled && currentChal2 === SINGLE_WEAPON_CHAL);
     setWeaponUnlocked(hasSingleWeapon);
   }
 
@@ -657,8 +686,18 @@ document.addEventListener('DOMContentLoaded', function() {
     updateLockUI();
   }
 
+  function setAlwaysWeaponEnabled(enabled) {
+    alwaysWeaponEnabled = enabled;
+    checkWeaponCondition();
+    updateLockUI();
+  }
+
   document.getElementById('chk-second-chal').addEventListener('change', function(e) {
     setSecondChalEnabled(e.target.checked);
+  });
+
+  document.getElementById('chk-always-weapon').addEventListener('change', function(e) {
+    setAlwaysWeaponEnabled(e.target.checked);
   });
 
   function getEmptyExtraChance() {
@@ -672,7 +711,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const itemPct = +(100 - emptyPct).toFixed(1);
     const eUl = document.getElementById('extra-odds-ul');
     eUl.innerHTML =
-      '<li><span>без «Бекпака» / «Кроссовок» / «Питомца»</span><span class="chance-badge" style="color:#8b949e">' + emptyPct + '%</span></li>' +
+      '<li><span>без «Бекпака» / «Следа падения» / «Кроссовок» / «Питомца» / «Обёртки»</span><span class="chance-badge" style="color:#8b949e">' + emptyPct + '%</span></li>' +
       '<li><span>Выпадение предмета из шкафчика</span><span class="chance-badge" style="color:#79c0ff">' + itemPct + '%</span></li>';
   }
 
@@ -993,10 +1032,10 @@ document.addEventListener('DOMContentLoaded', function() {
         wProb.textContent = 'шанс ' + wt.p + '%';
         wProb.style.color = wt.c;
       } else {
-        if (extraSlotGenitive[id]) {
+        if (optionalSlotGenitive[id]) {
           const emptyChance = getEmptyExtraChance();
           if (Math.random() * 100 < emptyChance) {
-            v.textContent = 'без «' + extraSlotGenitive[id] + '»';
+            v.textContent = 'без «' + optionalSlotGenitive[id] + '»';
             v.classList.add('empty-slot');
             return;
           }
