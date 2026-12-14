@@ -3,1341 +3,894 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fortnite Ultimate Roulette</title>
+<title>FORTNITE СЕТ РУЛЕТКА</title>
 <style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:#090c10;color:#fff;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:20px}
-.app{background:#161b22;border:2px solid #30363d;border-radius:20px;padding:20px;width:100%;max-width:1260px;box-shadow:0 12px 40px rgba(0,0,0,.8);position:relative}
-.header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #30363d}
-h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:1.2px;color:#58a6ff}
-.top-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sub-btn{background:#21262d;color:#c9d1d9;border:1px solid #30363d;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
-.sub-btn:hover{border-color:#58a6ff;color:#fff}
-.mode-switch{display:flex;background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:3px;gap:3px}
-.ms-btn{background:transparent;color:#8b949e;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
-.ms-btn.active{background:#238636;color:#fff}
-
-.panel{display:none;background:#0d1117;padding:16px;border-radius:14px;border:1px solid #30363d;margin-bottom:16px}
-.panel.open{display:block}
-.settings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.box{text-align:center}
-.box label{display:block;font-size:11px;color:#8b949e;margin-bottom:4px}
-.box input{width:100%;background:#161b22;border:1px solid #30363d;border-radius:6px;color:#fff;font-size:14px;font-weight:700;text-align:center;padding:5px}
-
-.settings-section-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#58a6ff;margin:14px 0 8px}
-.settings-section-title:first-child{margin-top:0}
-.toggle-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#161b22;
-  border:1px solid #30363d;
-  border-radius:10px;
-  padding:10px 14px;
-  gap:12px;
-  cursor:pointer;
-  transition:.2s;
-  margin-bottom:8px;
-}
-.toggle-row:last-of-type{margin-bottom:0}
-.toggle-row:hover{border-color:#58a6ff}
-.toggle-info{display:flex;flex-direction:column;gap:2px}
-.toggle-title{font-size:13px;font-weight:700;color:#fff}
-.toggle-desc{font-size:11px;color:#8b949e}
-.toggle-check{
-  width:20px;
-  height:20px;
-  accent-color:#238636;
-  cursor:pointer;
-  flex-shrink:0;
-}
-
-.custom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cbox{display:flex;flex-direction:column}
-.cbox label{font-size:12px;font-weight:700;color:#c9d1d9;margin-bottom:5px;display:flex;justify-content:space-between}
-.cbox label span{color:#8b949e;font-weight:400;font-size:11px}
-.cbox textarea{width:100%;height:96px;background:#161b22;border:1px solid #30363d;border-radius:8px;color:#fff;font-size:13px;padding:8px;resize:vertical;outline:none;line-height:1.35}
-.cbox textarea:focus{border-color:#58a6ff}
-.save-bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #21262d;gap:10px;flex-wrap:wrap}
-.save-hint{font-size:12px;color:#8b949e}
-.save-btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer}
-
-.odds-split{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
-.odds-col-title{font-size:13px;font-weight:800;margin-bottom:8px;color:#ff7b72}
-.odds-col-title.purple{color:#d2a8ff}
-.odds-col-title.cyan{color:#79c0ff}
-
-.modes-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-.mode-item-card{
-  background:#161b22;
-  border:1px solid #30363d;
-  border-radius:12px;
-  padding:10px 12px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  transition:.2s;
-}
-.mode-item-card:hover{border-color:#58a6ff;transform:translateY(-1px)}
-.mode-item-badge{
-  width:44px;
-  height:44px;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:22px;
-  flex-shrink:0;
-  box-shadow:0 4px 10px rgba(0,0,0,.4);
-}
-.mode-item-info{display:flex;flex-direction:column;overflow:hidden}
-.mode-item-name{font-size:13px;font-weight:700;color:#fff;line-height:1.25}
-.mode-item-tag{font-size:10px;font-weight:800;color:#8b949e;letter-spacing:1px;margin-top:3px}
-
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-.col{background:#0d1117;border:1px solid #30363d;border-radius:16px;padding:14px;display:flex;flex-direction:column}
-.sec-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#8b949e;margin:0 0 12px;display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid #21262d}
-
-.card{background:#21262d;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid #58a6ff;margin-bottom:10px;transition:.2s;position:relative;overflow:hidden}
-.card:last-child{margin-bottom:0}
-.card.locked{background:#1c2430;border-color:#f0883e!important;box-shadow:inset 0 0 12px rgba(240,136,62,.18)}
-.mode-card{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border-left:none;border:2px solid #30363d}
-.mode-card.locked{border-color:#f0883e!important}
-.mode-banner{height:105px;width:100%;display:flex;align-items:center;justify-content:center;position:relative;transition:.3s}
-.mode-bottom{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-.skin{border-left-color:#58a6ff}.backpack{border-left-color:#79c0ff}.pickaxe{border-left-color:#a371f7}.glider{border-left-color:#3fb950}
-.contrail{border-left-color:#38bdf8}.kicks{border-left-color:#d29922}.pet{border-left-color:#ff7b72}.wrap{border-left-color:#2dd4bf}
-.chal{border-left-color:#f85149;background:#241c21}
-.chal2{border-left-color:#ff7b72;background:#281a22;display:none;animation:fadeInCard .25s ease}
-.chal2.visible{display:flex}
-@keyframes fadeInCard{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-.rounds{border-left-color:#39d353;background:#182420}
-.squad{border-left-color:#38bdf8;background:#16222c}
-
-.weapon-card{
-  border-left-color:#bc8cff;
-  background:linear-gradient(135deg,#251e35,#1e1b29);
-  margin-top:10px;
-}
-.weapon-card.sealed .info,
-.weapon-card.sealed .acts{
-  opacity:.25;
-  filter:blur(2px);
-  pointer-events:none;
-}
-.weapon-overlay{
-  position:absolute;
-  inset:0;
-  background:rgba(13,17,23,0.78);
-  backdrop-filter:blur(2px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  z-index:5;
-  padding:0 14px;
-  text-align:center;
-  transition:opacity .25s ease, background .25s ease;
-}
-.weapon-card.unlocked-state .weapon-overlay{
-  pointer-events:none;
-  opacity:0;
-}
-.weapon-card.falling .weapon-overlay{
-  opacity:1 !important;
-  background:rgba(13,17,23,0.15);
-  backdrop-filter:none;
-  pointer-events:none;
-}
-.seal-lock-icon{
-  font-size:24px;
-  display:inline-block;
-  filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));
-}
-.seal-text{
-  font-size:12px;
-  font-weight:700;
-  color:#c9d1d9;
-  line-height:1.25;
-}
-.seal-text b{color:#d2a8ff}
-
-@keyframes lockBreakDrop{
-  0%{
-    transform:translateY(0) rotate(0deg) scale(1);
-    opacity:1;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1017;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
   }
-  18%{
-    transform:translateY(-8px) rotate(-16deg) scale(1.25);
-    opacity:1;
+  .app { width: 100%; max-width: 1120px; }
+  header {
+    background: #141923;
+    border: 1px solid #232b3a;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  34%{
-    transform:translateY(-5px) rotate(14deg) scale(1.2);
-    opacity:1;
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; letter-spacing: 0.5px; color: #ffffff; }
+  .nav-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button {
+    background: #1d2432;
+    color: #ffffff;
+    border: 1px solid #2e384d;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
   }
-  100%{
-    transform:translateY(95px) rotate(52deg) scale(0.75);
-    opacity:0;
+  button:hover { background: #263042; }
+  button.active { background: #1e4635; border-color: #2ea06b; color: #ffffff; }
+  .tab-panel { display: none; background: #141923; border: 1px solid #232b3a; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .tab-panel.open { display: block; }
+  .sec-title { font-size: 13px; font-weight: 600; color: #ffffff; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .toggles-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .toggle-card {
+    background: #1a202c;
+    border: 1px solid #2a3346;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
   }
-}
-.weapon-card.falling .seal-lock-icon{
-  animation:lockBreakDrop 0.85s cubic-bezier(.36,.07,.19,.97) forwards;
-}
-.weapon-card.falling .seal-text{
-  opacity:0;
-  transition:opacity .15s ease;
-}
-
-@keyframes unlockGlow{
-  0%{box-shadow:0 0 0 rgba(188,140,255,0)}
-  40%{box-shadow:0 0 24px rgba(188,140,255,.65), inset 0 0 16px rgba(188,140,255,.35)}
-  100%{box-shadow:none}
-}
-.weapon-card.glow-burst{
-  animation:unlockGlow 0.9s ease-out;
-}
-
-.info{display:flex;flex-direction:column;max-width:65%;overflow:hidden;transition:.25s}
-.title{font-size:11px;color:#8b949e;font-weight:700;text-transform:uppercase}
-.val{font-size:20px;font-weight:800;margin-top:2px;color:#fff;word-break:break-word;line-height:1.2}
-.val.empty-slot{font-size:16px;color:#8b949e}
-.mode-bottom .val,.chal .val,.chal2 .val{font-size:15px;line-height:1.25}
-.rounds .val{font-size:18px;color:#56d364}
-.squad .val{font-size:17px;color:#7dd3fc}
-.weapon-card .val{font-size:17px;color:#d2a8ff}
-.rolling .val{color:#8b949e;filter:blur(.6px)}
-@keyframes popDrop{0%{transform:scale(1.22);color:#58a6ff}60%{transform:scale(.95)}100%{transform:scale(1);color:#fff}}
-.dropped .val{animation:popDrop .36s ease}
-.dropped .val.empty-slot{color:#8b949e}
-.rounds.dropped .val{color:#56d364}
-.squad.dropped .val{color:#7dd3fc}
-.weapon-card.dropped .val{color:#d2a8ff}
-.acts{display:flex;gap:6px;align-items:center;flex-shrink:0;transition:.25s}
-.btn{background:#30363d;color:#fff;border:none;border-radius:9px;width:35px;height:35px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
-.btn:hover{background:#484f58}
-.btn.active{background:#f0883e;color:#0d1117;cursor:not-allowed}
-.btn.disabled{opacity:.35;cursor:not-allowed}
-.odds-btn{width:auto;padding:0 10px;font-size:11px;font-weight:700;background:#30363d;color:#ff7b72}
-.odds-btn.purple{color:#d2a8ff}
-.odds-btn.blue{color:#58a6ff}
-.odds-list{margin:0;padding:0;list-style:none;font-size:13px}
-.odds-list li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #21262d;gap:10px}
-.odds-list li:last-child{border-bottom:none}
-.chance-badge{font-weight:800;padding:2px 7px;border-radius:6px;background:#21262d;white-space:nowrap}
-
-.extra-chance-box{
-  margin-top:12px;
-  padding:10px 14px;
-  background:#161b22;
-  border:1px solid #30363d;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  font-size:12px;
-  color:#c9d1d9;
-}
-.extra-chance-box input{
-  width:68px;
-  background:#0d1117;
-  border:1px solid #30363d;
-  border-radius:6px;
-  color:#79c0ff;
-  font-size:14px;
-  font-weight:800;
-  text-align:center;
-  padding:4px;
-}
-
-.lock-banner{
-  margin-top:16px;
-  background:linear-gradient(90deg, rgba(240,136,62,0.12) 0%, rgba(22,27,34,0.8) 50%, rgba(240,136,62,0.12) 100%);
-  border:1px solid rgba(240,136,62,0.38);
-  border-radius:12px;
-  padding:10px 16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  font-size:13px;
-  color:#e6edf3;
-  transition:.25s;
-}
-.lock-banner.empty-locks{
-  background:linear-gradient(90deg, rgba(248,81,73,0.16) 0%, rgba(36,24,28,0.9) 50%, rgba(248,81,73,0.16) 100%);
-  border-color:rgba(248,81,73,0.55);
-}
-.lock-pill{
-  background:rgba(240,136,62,0.2);
-  border:1px solid rgba(240,136,62,0.5);
-  color:#ffa657;
-  font-weight:800;
-  font-size:11px;
-  padding:3px 9px;
-  border-radius:999px;
-  text-transform:uppercase;
-  letter-spacing:.6px;
-  white-space:nowrap;
-}
-.lock-banner.empty-locks .lock-pill{
-  background:rgba(248,81,73,0.22);
-  border-color:rgba(248,81,73,0.6);
-  color:#ff7b72;
-}
-
-.toast{
-  position:fixed;
-  top:22px;
-  left:50%;
-  transform:translateX(-50%) translateY(-120px);
-  background:#2d1619;
-  border:2px solid #f85149;
-  color:#fff;
-  padding:12px 20px;
-  border-radius:14px;
-  font-size:13px;
-  font-weight:700;
-  box-shadow:0 10px 30px rgba(0,0,0,.75);
-  z-index:9999;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  transition:transform .28s cubic-bezier(.18,.89,.32,1.28);
-  pointer-events:none;
-}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-@keyframes shakeX{
-  0%,100%{transform:translateX(0)}
-  20%,60%{transform:translateX(-6px)}
-  40%,80%{transform:translateX(6px)}
-}
-.shake{animation:shakeX .35s ease}
-
-.bottom-controls{
-  display:flex;
-  gap:12px;
-  margin-top:12px;
-}
-.spin-all{flex:1;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;cursor:pointer;box-shadow:0 4px 15px rgba(46,160,67,.4);transition:.15s}
-.spin-all:active{transform:scale(.99)}
-.spin-all:hover{filter:brightness(1.08)}
-
-.restart-btn{
-  background:#21262d;
-  color:#ff7b72;
-  border:2px solid rgba(248,81,73,.45);
-  border-radius:14px;
-  padding:0 22px;
-  font-size:14px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.6px;
-  cursor:pointer;
-  transition:.15s;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  white-space:nowrap;
-}
-.restart-btn:hover{background:rgba(248,81,73,.15);border-color:#f85149;color:#fff}
-.restart-btn:active{transform:scale(.98)}
-
-@media(max-width:900px){
-  .columns{grid-template-columns:1fr}
-  .settings-grid{grid-template-columns:repeat(2,1fr)}
-  .custom-grid{grid-template-columns:1fr}
-  .odds-split{grid-template-columns:1fr}
-  .modes-grid{grid-template-columns:1fr}
-  .lock-banner{flex-direction:column;text-align:center;gap:6px}
-  .bottom-controls{flex-direction:column}
-  .restart-btn{padding:14px}
-}
-
-.session-tools{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:16px}
-.feature-panel{background:#0d1117;border:1px solid #30363d;border-radius:14px;padding:14px;min-width:0}
-.feature-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#58a6ff;margin:0 0 10px}
-.session-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat-box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;text-align:center}
-.stat-label{font-size:10px;color:#8b949e;text-transform:uppercase;font-weight:700}
-.stat-value{font-size:20px;font-weight:800;margin-top:4px;color:#fff;font-variant-numeric:tabular-nums}
-.feature-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.feature-btn{background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:700;cursor:pointer}
-.feature-btn:hover{border-color:#58a6ff}
-.feature-btn.green{background:#238636;border-color:#238636;color:#fff}
-.feature-btn:disabled{opacity:.4;cursor:not-allowed}
-.exchange-result{margin-top:10px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;font-size:12px;line-height:1.5;color:#c9d1d9;min-height:42px}
-.history-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:300px;overflow:auto}
-.history-item{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;min-width:0}
-.history-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.history-name{font-size:11px;font-weight:800;color:#c9d1d9}
-.history-lines{font-size:11px;color:#8b949e;line-height:1.5;overflow-wrap:anywhere}
-.history-star{border:0;background:transparent;color:#8b949e;font-size:17px;cursor:pointer;padding:0 3px}
-.history-star.saved{color:#f2cc60}
-.history-empty{grid-column:1/-1;color:#8b949e;font-size:12px;text-align:center;padding:18px}
-.history-tabs{display:flex;gap:6px;margin-bottom:9px}
-.history-tab{background:#21262d;border:1px solid #30363d;color:#8b949e;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer}
-.history-tab.active{background:#1f6feb;color:#fff;border-color:#1f6feb}
-.player-inputs{display:flex;gap:8px;flex-wrap:wrap}
-.player-inputs input{min-width:0;flex:1;background:#161b22;border:1px solid #30363d;border-radius:8px;color:#fff;padding:8px;font-size:12px}
-@media(max-width:900px){.session-tools{grid-template-columns:1fr}.history-list{grid-template-columns:1fr}}
-
+  .toggle-card.on { border-color: #2ea06b; background: #182924; }
+  .t-info b { display: block; font-size: 12px; font-weight: 600; color: #ffffff; margin-bottom: 2px; }
+  .t-info span { display: block; font-size: 11px; color: #d0d7e3; line-height: 1.25; }
+  .switch {
+    width: 34px; height: 18px; background: #333e54; border-radius: 20px; position: relative; flex-shrink: 0; transition: 0.2s;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: #ffffff; border-radius: 50%; transition: 0.2s;
+  }
+  .toggle-card.on .switch { background: #2ea06b; }
+  .toggle-card.on .switch::after { left: 18px; }
+  .line-grid-9 { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+  .line-grid-8 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .mini-box {
+    background: #1a202c; border: 1px solid #2a3346; border-radius: 8px; padding: 8px; text-align: center;
+  }
+  .mini-box label { display: block; font-size: 11px; color: #ffffff; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-box input {
+    width: 100%; background: #10141d; border: 1px solid #2c364a; border-radius: 6px; color: #ffffff;
+    padding: 5px; text-align: center; font-size: 13px; font-weight: 500;
+  }
+  .modes-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .mode-chip {
+    background: #1a202c; border: 1px solid #2a3346; border-radius: 8px; padding: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #ffffff;
+  }
+  .odds-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .odds-box { background: #1a202c; border: 1px solid #2a3346; border-radius: 10px; padding: 10px; }
+  .odds-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #242c3d; font-size: 12px; color: #ffffff; }
+  .odds-row:last-child { border-bottom: none; }
+  .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+  .col { background: #141923; border: 1px solid #232b3a; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .col-head { font-size: 12px; font-weight: 600; letter-spacing: 0.6px; color: #ffffff; padding-bottom: 4px; border-bottom: 1px solid #202736; }
+  .mode-banner {
+    height: 118px; border-radius: 10px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #d946ef, #f97316); border: 1px solid rgba(255,255,255,0.2);
+  }
+  .shape { position: absolute; pointer-events: none; opacity: 0.22; }
+  .sh-1 { width: 54px; height: 54px; border-radius: 50%; border: 4px solid #ffffff; top: -12px; left: -10px; }
+  .sh-2 { width: 42px; height: 42px; border: 4px solid #ffffff; transform: rotate(25deg); bottom: -10px; right: 14px; }
+  .sh-3 { width: 22px; height: 22px; border-radius: 50%; background: #ffffff; top: 18px; right: 24px; }
+  .sh-4 { width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 28px solid #ffffff; bottom: 14px; left: 22px; transform: rotate(-15deg); }
+  .banner-emoji { font-size: 38px; z-index: 2; margin-bottom: 4px; }
+  .banner-tag { background: rgba(0,0,0,0.45); padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1px; z-index: 2; color: #ffffff; }
+  .slot {
+    background: #1a202c; border: 1px solid #283142; border-left: 4px solid #3b82f6; border-radius: 10px;
+    padding: 9px 11px; height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; overflow: hidden;
+  }
+  .slot.c-orange { border-left-color: #f97316; }
+  .slot.c-green { border-left-color: #22c55e; }
+  .slot.c-purple { border-left-color: #a855f7; }
+  .slot.c-cyan { border-left-color: #06b6d4; }
+  .slot.c-pink { border-left-color: #ec4899; }
+  .slot.c-yellow { border-left-color: #eab308; }
+  .slot.hidden { display: none; }
+  .slot-left { min-width: 0; flex: 1; }
+  .slot-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; color: #d8dfeb; margin-bottom: 3px; text-transform: uppercase; }
+  .slot-val { font-size: 15px; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot-val.rolling { opacity: 0.7; }
+  .slot-btns { display: flex; gap: 5px; flex-shrink: 0; }
+  .icon-btn { width: 30px; height: 30px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; border-radius: 7px; }
+  .icon-btn.locked { background: #4a2511; border-color: #f97316; }
+  .wep-overlay {
+    position: absolute; inset: 0; background: rgba(16, 20, 29, 0.92); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 12px; z-index: 5;
+    transition: opacity 0.45s ease;
+  }
+  .wep-overlay.fade-out { opacity: 0; pointer-events: none; }
+  .wep-lock-icon { font-size: 22px; display: inline-block; }
+  .wep-lock-icon.fly-away { animation: lockFly 0.7s ease-in forwards; }
+  @keyframes lockFly {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    30% { transform: translate(-6px, -14px) rotate(-18deg) scale(1.15); opacity: 1; }
+    100% { transform: translate(90px, 70px) rotate(160deg) scale(0.5); opacity: 0; }
+  }
+  .wep-lock-text { font-size: 12px; font-weight: 500; color: #ffffff; line-height: 1.25; }
+  .block-bar {
+    background: #271b14; border: 1px solid #693b1e; border-radius: 10px; padding: 9px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; min-height: 44px;
+  }
+  .block-pill {
+    background: #3d2415; border: 1px solid #9a5226; border-radius: 20px; padding: 4px 11px; font-size: 12px; font-weight: 600; color: #ffffff;
+  }
+  .block-msg { font-size: 13px; color: #ffffff; }
+  .shake { animation: shakeAnim 0.3s; }
+  @keyframes shakeAnim { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  .actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 12px; }
+  .spin-btn {
+    background: linear-gradient(90deg, #16a34a, #22c55e); border: none; border-radius: 10px; padding: 13px;
+    font-size: 15px; font-weight: 600; color: #ffffff; letter-spacing: 0.5px;
+  }
+  .spin-btn:hover { filter: brightness(1.07); }
+  .restart-btn { background: #1e293b; border: 1px solid #38bdf8; padding: 13px 18px; font-size: 14px; font-weight: 600; color: #ffffff; }
+  .session-bar {
+    background: #141923; border: 1px solid #232b3a; border-radius: 10px; padding: 10px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: #ffffff;
+  }
+  .sess-items { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .mono { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .hist-item {
+    background: #1a202c; border: 1px solid #2a3346; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .note-in {
+    background: #10141d; border: 1px solid #2e384d; border-radius: 6px; color: #ffffff; padding: 4px 8px; font-size: 12px; width: 190px;
+  }
+  @media (max-width: 900px) {
+    .columns { grid-template-columns: 1fr; }
+    .toggles-row { grid-template-columns: 1fr 1fr; }
+    .line-grid-9, .line-grid-8 { grid-template-columns: repeat(3, 1fr); }
+    .modes-grid { grid-template-columns: repeat(2, 1fr); }
+    .odds-cols { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="toast" id="toast">⚠️ <span id="toast-msg">Блоки закончились! Нажмите «Крутить», чтобы получить ещё +1 блок.</span></div>
-
 <div class="app">
-  <div class="header">
-    <h1>🎲 Fortnite Сет Рулетка</h1>
-    <div class="top-btns">
-      <div class="mode-switch">
-        <button type="button" class="ms-btn active" id="sw-num">🔢 По номерам</button>
-        <button type="button" class="ms-btn" id="sw-list">📝 По названиям</button>
+  <header>
+    <div class="logo">🎲 FORTNITE СЕТ РУЛЕТКА</div>
+    <div class="nav-group">
+      <button id="btnModeNum" class="active" onclick="setSourceMode('num')">🔢 По номерам</button>
+      <button id="btnModeName" onclick="setSourceMode('name')">📝 По названиям</button>
+      <button id="btnModeColor" onclick="setSourceMode('color')">🎨 По цветам</button>
+      <button id="tabBtnSettings" onclick="toggleTab('tabSettings')">⚙️ Настройки</button>
+      <button id="tabBtnCustom" onclick="toggleTab('tabCustom')">✏️ Вписать свои предметы</button>
+      <button id="tabBtnModes" onclick="toggleTab('tabModes')">🎮 Все режимы (12)</button>
+      <button id="tabBtnOdds" onclick="toggleTab('tabOdds')">📊 Все шансы</button>
+      <button id="tabBtnHistory" onclick="toggleTab('tabHistory')">⭐ История / Избранное</button>
+    </div>
+  </header>
+
+  <div id="tabSettings" class="tab-panel">
+    <div class="sec-title">⚙️ Правила и модули рулетки:</div>
+    <div class="toggles-row">
+      <div class="toggle-card" id="cardSecondChal" onclick="toggleOpt('secondChal')">
+        <div class="t-info"><b>🔥 Второе усложнение</b><span>Добавляет 2-й челлендж на катку</span></div>
+        <div class="switch"></div>
       </div>
-      <button type="button" class="sub-btn" data-panel="st">⚙️ Настройки</button>
-      <button type="button" class="sub-btn" data-panel="custom">✏️ Вписать свои предметы</button>
-      <button type="button" class="sub-btn" data-panel="modes-list">🎮 Все режимы (<span id="modes-count">0</span>)</button>
-      <button type="button" class="sub-btn" data-panel="odds">📊 Все шансы</button>
+      <div class="toggle-card" id="cardMatchTrig" onclick="toggleOpt('matchTrig')">
+        <div class="t-info"><b>⚡ Условие внутри матча</b><span>Ситуативный триггер (после килла и т.д.)</span></div>
+        <div class="switch"></div>
+      </div>
+      <div class="toggle-card" id="cardDropSpot" onclick="toggleOpt('dropSpot')">
+        <div class="t-info"><b>📍 Локация высадки</b><span>Добавляет тактику старта в 1-ю колонку</span></div>
+        <div class="switch"></div>
+      </div>
+      <div class="toggle-card" id="cardAlwaysWep" onclick="toggleOpt('alwaysWep')">
+        <div class="t-info"><b>🔫 Крутить оружие всегда</b><span>Открывает тип оружия вне усложнения</span></div>
+        <div class="switch"></div>
+      </div>
+      <div class="toggle-card on" id="cardWrapOn" onclick="toggleOpt('wrapOn')">
+        <div class="t-info"><b>🎨 Включить крутку обёртки</b><span>Разблокирует слот обёртки на оружие</span></div>
+        <div class="switch"></div>
+      </div>
+    </div>
+    <div class="sec-title">🔢 Количество предметов в шкафчике и шанс пустого слота:</div>
+    <div class="line-grid-9">
+      <div class="mini-box"><label>Скины</label><input type="number" id="cntSkin" value="82" min="1"></div>
+      <div class="mini-box"><label>Бекпаки</label><input type="number" id="cntBack" value="100" min="1"></div>
+      <div class="mini-box"><label>Кирки</label><input type="number" id="cntPick" value="41" min="1"></div>
+      <div class="mini-box"><label>Дельтики</label><input type="number" id="cntGlid" value="84" min="1"></div>
+      <div class="mini-box"><label>След</label><input type="number" id="cntContrail" value="26" min="1"></div>
+      <div class="mini-box"><label>Кроссовки</label><input type="number" id="cntKicks" value="84" min="1"></div>
+      <div class="mini-box"><label>Питомцы</label><input type="number" id="cntPet" value="31" min="1"></div>
+      <div class="mini-box"><label>Обёртки</label><input type="number" id="cntWrap" value="100" min="1"></div>
+      <div class="mini-box"><label>Пусто %</label><input type="number" id="emptyPct" value="25" min="0" max="100" onchange="renderOdds()"></div>
     </div>
   </div>
 
-  <div class="panel" id="st">
-    <div class="settings-section-title">🔥 Режимы усложнений и оружия</div>
-    <label class="toggle-row" for="chk-second-chal">
-      <div class="toggle-info">
-        <span class="toggle-title">Второе усложнение на катку (2 челленджа одновременно)</span>
-        <span class="toggle-desc">Добавляет второй слот усложнения без дубликатов (если выпадает «Без усложнений» или оба одинаковые, перекручивает второй слот)</span>
-      </div>
-      <input type="checkbox" class="toggle-check" id="chk-second-chal">
-    </label>
-
-    <label class="toggle-row" for="chk-always-weapon">
-      <div class="toggle-info">
-        <span class="toggle-title">🔫 Крутить тип оружия всегда (вне усложнения)</span>
-        <span class="toggle-desc">Снимает замок с карточки «Тип оружия» в основном разделе, чтобы класс оружия крутился в каждой катке независимо от челленджа</span>
-      </div>
-      <input type="checkbox" class="toggle-check" id="chk-always-weapon">
-    </label>
-
-    <div class="settings-section-title">🔢 Количество предметов в шкафчике (для режима «По номерам»)</div>
-    <div class="settings-grid">
-      <div class="box"><label>Скины</label><input type="number" id="max-skin" value="82" min="1"></div>
-      <div class="box"><label>Бекпаки</label><input type="number" id="max-backpack" value="100" min="1"></div>
-      <div class="box"><label>Кирки</label><input type="number" id="max-pickaxe" value="41" min="1"></div>
-      <div class="box"><label>Дельтики</label><input type="number" id="max-glider" value="84" min="1"></div>
-      <div class="box"><label>Следы падения</label><input type="number" id="max-contrail" value="26" min="1"></div>
-      <div class="box"><label>Кроссовки</label><input type="number" id="max-kicks" value="84" min="1"></div>
-      <div class="box"><label>Питомцы</label><input type="number" id="max-pet" value="31" min="1"></div>
-      <div class="box"><label>Обёртки</label><input type="number" id="max-wrap" value="100" min="1"></div>
+  <div id="tabCustom" class="tab-panel">
+    <div class="sec-title">✏️ Впишите свои названия через запятую (для режима «По названиям»):</div>
+    <div class="line-grid-8">
+      <div class="mini-box"><label>Скины</label><input type="text" id="listSkin" placeholder="Аура, Мидас..."></div>
+      <div class="mini-box"><label>Бекпаки</label><input type="text" id="listBack" placeholder="Щит, Крылья..."></div>
+      <div class="mini-box"><label>Кирки</label><input type="text" id="listPick" placeholder="Лопата, Коса..."></div>
+      <div class="mini-box"><label>Дельтики</label><input type="text" id="listGlid" placeholder="Зонтик..."></div>
+      <div class="mini-box"><label>След</label><input type="text" id="listContrail" placeholder="Огонь, Лёд..."></div>
+      <div class="mini-box"><label>Кроссовки</label><input type="text" id="listKicks" placeholder="Джорданы..."></div>
+      <div class="mini-box"><label>Питомцы</label><input type="text" id="listPet" placeholder="Пёс, Дракон..."></div>
+      <div class="mini-box"><label>Обёртки</label><input type="text" id="listWrap" placeholder="Золото, Неон..."></div>
     </div>
+  </div>
 
-    <div class="extra-chance-box">
-      <span>🎒 Шанс выпадения пустого слота для <b>Бекпака</b> и раздела <b>«Дополнительно»</b> (без «Бекпака», без «Следа падения», без «Кроссовок», без «Питомца», без «Обёртки»):</span>
-      <div style="display:flex;align-items:center;gap:6px">
-        <input type="number" id="empty-extra-chance" value="25" min="0" max="100">
-        <b>%</b>
+  <div id="tabModes" class="tab-panel">
+    <div class="sec-title">🎮 Все доступные режимы (шанс ~8.3% на каждый):</div>
+    <div class="modes-grid" id="modesGrid"></div>
+  </div>
+
+  <div id="tabOdds" class="tab-panel">
+    <div class="odds-cols">
+      <div class="odds-box">
+        <div class="sec-title">🔥 Шансы усложнений (100%):</div>
+        <div id="chalOddsList"></div>
+      </div>
+      <div class="odds-box">
+        <div class="sec-title">🔫 Шансы типа оружия и пустых слотов:</div>
+        <div id="wepOddsList"></div>
       </div>
     </div>
   </div>
 
-  <div class="panel" id="custom">
-    <div class="custom-grid">
-      <div class="cbox">
-        <label>🧍 Скины <span id="cnt-skin">0 шт.</span></label>
-        <textarea id="list-skin" placeholder="Каждый скин с новой строки или через запятую:&#10;Аура&#10;Кристалл&#10;Мидас"></textarea>
-      </div>
-      <div class="cbox">
-        <label>🎒 Бекпаки <span id="cnt-backpack">0 шт.</span></label>
-        <textarea id="list-backpack" placeholder="Например:&#10;Щит Чёрного рыцаря&#10;Крылья любви"></textarea>
-      </div>
-      <div class="cbox">
-        <label>⛏️ Кирки <span id="cnt-pickaxe">0 шт.</span></label>
-        <textarea id="list-pickaxe" placeholder="Например:&#10;Звёздный жезл&#10;Ледоруб&#10;Жнец"></textarea>
-      </div>
-      <div class="cbox">
-        <label>🪂 Дельтапланы <span id="cnt-glider">0 шт.</span></label>
-        <textarea id="list-glider" placeholder="Например:&#10;Зонтик победы&#10;Акула"></textarea>
-      </div>
-      <div class="cbox">
-        <label>🌠 Следы падения <span id="cnt-contrail">0 шт.</span></label>
-        <textarea id="list-contrail" placeholder="Например:&#10;Молнии&#10;Звёздная пыль&#10;Пламя"></textarea>
-      </div>
-      <div class="cbox">
-        <label>👟 Кроссовки <span id="cnt-kicks">0 шт.</span></label>
-        <textarea id="list-kicks" placeholder="Например:&#10;Air Jordan 1&#10;Nike Cortez"></textarea>
-      </div>
-      <div class="cbox">
-        <label>🐾 Питомцы <span id="cnt-pet">0 шт.</span></label>
-        <textarea id="list-pet" placeholder="Например:&#10;Бонси&#10;Хамелеон"></textarea>
-      </div>
-      <div class="cbox">
-        <label>🎨 Обёртки на оружие <span id="cnt-wrap">0 шт.</span></label>
-        <textarea id="list-wrap" placeholder="Например:&#10;Буги-вуги&#10;Чёрная слизь&#10;Магма"></textarea>
-      </div>
-    </div>
-    <div class="save-bar">
-      <span class="save-hint">💡 Вписывай предметы <b>с новой строки</b> или <b>через запятую</b>. Пустой слот («без ...») выпадает автоматически с заданным шансом.</span>
-      <button type="button" class="save-btn" id="btn-save-lists">💾 Сохранить и переключиться на названия</button>
-    </div>
-  </div>
-
-  <div class="panel" id="modes-list">
-    <div style="font-size:13px;font-weight:800;margin-bottom:10px;color:#58a6ff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-      <span>🎮 Все режимы в рулетке (равный шанс выпадения):</span>
-      <span style="font-size:11px;color:#8b949e;font-weight:600" id="mode-each-prob">—</span>
-    </div>
-    <div class="modes-grid" id="modes-grid"></div>
-  </div>
-
-  <div class="panel" id="odds">
-    <div class="odds-split">
-      <div>
-        <div class="odds-col-title">🎯 Шансы усложнений на катку (<span id="chal-total-count">0</span> видов):</div>
-        <ul class="odds-list" id="odds-ul"></ul>
-      </div>
-      <div>
-        <div class="odds-col-title purple">🔫 Шансы типов оружия:</div>
-        <ul class="odds-list" id="weapon-odds-ul"></ul>
-        <div class="odds-col-title cyan" style="margin-top:14px">🎒 Шансы пустого слота (Бекпак и Дополнительно):</div>
-        <ul class="odds-list" id="extra-odds-ul"></ul>
-      </div>
-    </div>
+  <div id="tabHistory" class="tab-panel">
+    <div class="sec-title">⭐ Избранные сеты:</div>
+    <div id="favList" style="margin-bottom:12px;"></div>
+    <div class="sec-title">📜 Последние крутки (до 15):</div>
+    <div id="histList"></div>
   </div>
 
   <div class="columns">
     <div class="col">
-      <div class="sec-title">🎮 1. Режим, команда и усложнение</div>
-      <div class="card mode-card" id="c-mode">
-        <div class="mode-banner" id="mode-img"></div>
-        <div class="mode-bottom">
-          <div class="info"><span class="title">Режим на катку</span><span class="val" id="r-mode">—</span></div>
-          <div class="acts">
-            <button type="button" class="btn odds-btn blue" data-panel="modes-list" title="Список всех режимов">📋</button>
-            <button type="button" class="btn" data-lock="mode" id="l-mode" title="Заблокировать навсегда до рестарта">🔓</button>
-            <button type="button" class="btn" data-spin="mode" title="Реролл">🔄</button>
-          </div>
+      <div class="col-head">🎮 1. РЕЖИМ, КОМАНДА И УСЛОЖНЕНИЕ</div>
+      <div class="mode-banner" id="modeBanner">
+        <div class="shape sh-1"></div><div class="shape sh-2"></div><div class="shape sh-3"></div><div class="shape sh-4"></div>
+        <div class="banner-emoji" id="bannerEmoji">🏛️</div>
+        <div class="banner-tag" id="bannerTag">THE PILLARS</div>
+      </div>
+      <div class="slot c-orange" id="slot-mode">
+        <div class="slot-left">
+          <div class="slot-lbl">РЕЖИМ НА КАТКУ</div>
+          <div class="slot-val" id="val-mode">Pillars</div>
+        </div>
+        <div class="slot-btns">
+          <button class="icon-btn" onclick="toggleTab('tabModes')" title="Все режимы">📋</button>
+          <button class="icon-btn" id="lock-mode" onclick="toggleLock('mode')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('mode')">🔄</button>
         </div>
       </div>
-
-      <div class="card squad" id="c-squad">
-        <div class="info"><span class="title">👥 Размер команды</span><span class="val" id="r-squad">—</span></div>
-        <div class="acts">
-          <button type="button" class="btn" data-lock="squad" id="l-squad" title="Заблокировать навсегда до рестарта">🔓</button>
-          <button type="button" class="btn" data-spin="squad" title="Реролл">🔄</button>
+      <div class="slot c-cyan" id="slot-team">
+        <div class="slot-left">
+          <div class="slot-lbl">👥 РАЗМЕР КОМАНДЫ</div>
+          <div class="slot-val" id="val-team">Соло (1 игрок)</div>
+        </div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-team" onclick="toggleLock('team')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('team')">🔄</button>
         </div>
       </div>
-
-      <div class="card rounds" id="c-rounds">
-        <div class="info"><span class="title">🏁 Количество раундов</span><span class="val" id="r-rounds">—</span></div>
-        <div class="acts">
-          <button type="button" class="btn" data-lock="rounds" id="l-rounds" title="Заблокировать навсегда до рестарта">🔓</button>
-          <button type="button" class="btn" data-spin="rounds" title="Реролл">🔄</button>
+      <div class="slot c-green" id="slot-rounds">
+        <div class="slot-left">
+          <div class="slot-lbl">🏁 КОЛИЧЕСТВО РАУНДОВ</div>
+          <div class="slot-val" id="val-rounds">4 раунда</div>
+        </div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-rounds" onclick="toggleLock('rounds')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('rounds')">🔄</button>
         </div>
       </div>
-
-      <div class="card chal" id="c-chal">
-        <div class="info"><span class="title">🔥 Усложнение (<span id="chal-prob">—</span>)</span><span class="val" id="r-chal">—</span></div>
-        <div class="acts">
-          <button type="button" class="btn odds-btn" data-panel="odds" title="Шансы">📊</button>
-          <button type="button" class="btn" data-lock="chal" id="l-chal" title="Заблокировать навсегда до рестарта">🔓</button>
-          <button type="button" class="btn" data-spin="chal" title="Реролл">🔄</button>
+      <div class="slot c-orange" id="slot-chal">
+        <div class="slot-left">
+          <div class="slot-lbl" id="lbl-chal">🔥 УСЛОЖНЕНИЕ (ШАНС 16%)</div>
+          <div class="slot-val" id="val-chal">Без усложнений (Обычная игра)</div>
+        </div>
+        <div class="slot-btns">
+          <button class="icon-btn" onclick="toggleTab('tabOdds')">📊</button>
+          <button class="icon-btn" id="lock-chal" onclick="toggleLock('chal')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('chal')">🔄</button>
         </div>
       </div>
-
-      <div class="card chal2" id="c-chal2">
-        <div class="info"><span class="title">🔥 Усложнение #2 (<span id="chal2-prob">—</span>)</span><span class="val" id="r-chal2">—</span></div>
-        <div class="acts">
-          <button type="button" class="btn" data-lock="chal2" id="l-chal2" title="Заблокировать навсегда до рестарта">🔓</button>
-          <button type="button" class="btn" data-spin="chal2" title="Реролл">🔄</button>
+      <div class="slot c-orange hidden" id="slot-chal2">
+        <div class="slot-left">
+          <div class="slot-lbl" id="lbl-chal2">🔥 УСЛОЖНЕНИЕ #2</div>
+          <div class="slot-val" id="val-chal2">Без прицеливания</div>
+        </div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-chal2" onclick="toggleLock('chal2')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('chal2')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-yellow hidden" id="slot-trig">
+        <div class="slot-left">
+          <div class="slot-lbl">⚡ УСЛОВИЕ ВНУТРИ МАТЧА</div>
+          <div class="slot-val" id="val-trig">После килла поменять слот</div>
+        </div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-trig" onclick="toggleLock('trig')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('trig')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-green hidden" id="slot-drop">
+        <div class="slot-left">
+          <div class="slot-lbl">📍 ЛОКАЦИЯ ВЫСАДКИ</div>
+          <div class="slot-val" id="val-drop">Горячая точка</div>
+        </div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-drop" onclick="toggleLock('drop')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('drop')">🔄</button>
         </div>
       </div>
     </div>
 
     <div class="col">
-      <div class="sec-title">⚔️ 2. Основное</div>
-      <div id="sec-main"></div>
-      <div class="card weapon-card sealed" id="c-weapon">
-        <div class="weapon-overlay" id="weapon-overlay">
-          <span class="seal-lock-icon" id="seal-lock-icon">🔒</span>
-          <span class="seal-text">Откроется при усложнении<br><b>«Только один тип оружия»</b></span>
+      <div class="col-head">⚔️ 2. ОСНОВНОЕ</div>
+      <div class="slot" id="slot-skin">
+        <div class="slot-left"><div class="slot-lbl">👕 СКИН</div><div class="slot-val" id="val-skin">#68</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-skin" onclick="toggleLock('skin')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('skin')">🔄</button>
         </div>
-        <div class="info"><span class="title">🔫 Тип оружия (<span id="weapon-prob">—</span>)</span><span class="val" id="r-weapon">Любое оружие</span></div>
-        <div class="acts">
-          <button type="button" class="btn odds-btn purple" data-panel="odds" title="Шансы оружия">📊</button>
-          <button type="button" class="btn" data-lock="weapon" id="l-weapon" title="Заблокировать навсегда до рестарта">🔓</button>
-          <button type="button" class="btn" data-spin="weapon" title="Реролл">🔄</button>
+      </div>
+      <div class="slot c-orange" id="slot-back">
+        <div class="slot-left"><div class="slot-lbl">🎒 БЕКПАК</div><div class="slot-val" id="val-back">без «Бекпака»</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-back" onclick="toggleLock('back')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('back')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-cyan" id="slot-pick">
+        <div class="slot-left"><div class="slot-lbl">⛏️ КИРКА</div><div class="slot-val" id="val-pick">#24</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-pick" onclick="toggleLock('pick')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('pick')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-yellow" id="slot-glid">
+        <div class="slot-left"><div class="slot-lbl">🪂 ДЕЛЬТАПЛАН</div><div class="slot-val" id="val-glid">#1</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-glid" onclick="toggleLock('glid')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('glid')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-purple" id="slot-wep">
+        <div class="wep-overlay" id="wepOverlay">
+          <span class="wep-lock-icon" id="wepLockIcon">🔒</span>
+          <span class="wep-lock-text">Откроется при усложнении «Только один тип оружия»</span>
+        </div>
+        <div class="slot-left"><div class="slot-lbl" id="lbl-wep">🔫 ТИП ОРУЖИЯ</div><div class="slot-val" id="val-wep">Автомат</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-wep" onclick="toggleLock('wep')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('wep')">🔄</button>
         </div>
       </div>
     </div>
 
     <div class="col">
-      <div class="sec-title">🎒 3. Дополнительно</div>
-      <div id="sec-extra"></div>
+      <div class="col-head">🎒 3. ДОПОЛНИТЕЛЬНО</div>
+      <div class="slot c-cyan" id="slot-contrail">
+        <div class="slot-left"><div class="slot-lbl">🌠 СЛЕД ПАДЕНИЯ</div><div class="slot-val" id="val-contrail">#19</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-contrail" onclick="toggleLock('contrail')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('contrail')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-pink" id="slot-kicks">
+        <div class="slot-left"><div class="slot-lbl">👟 КРОССОВКИ</div><div class="slot-val" id="val-kicks">без «Кроссовок»</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-kicks" onclick="toggleLock('kicks')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('kicks')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-green" id="slot-pet">
+        <div class="slot-left"><div class="slot-lbl">🐾 ПИТОМЕЦ</div><div class="slot-val" id="val-pet">без «Питомца»</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-pet" onclick="toggleLock('pet')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('pet')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-purple" id="slot-wrap">
+        <div class="wep-overlay fade-out" id="wrapOverlay">
+          <span class="wep-lock-icon">🔒</span>
+          <span class="wep-lock-text">Включите в настройках, чтобы крутить обёртку</span>
+        </div>
+        <div class="slot-left"><div class="slot-lbl">🎨 ОБЁРТКА НА ОРУЖИЕ</div><div class="slot-val" id="val-wrap">#98</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-wrap" onclick="toggleLock('wrap')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('wrap')">🔄</button>
+        </div>
+      </div>
+      <div class="slot c-yellow" id="slot-emote">
+        <div class="slot-left"><div class="slot-lbl">💃 ЭМОЦИЯ ИЗ КОЛЕСА (1–8)</div><div class="slot-val" id="val-emote">Слот колеса #3</div></div>
+        <div class="slot-btns">
+          <button class="icon-btn" id="lock-emote" onclick="toggleLock('emote')">🔓</button>
+          <button class="icon-btn" onclick="rerollOne('emote')">🔄</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="lock-banner" id="lock-banner">
-    <span class="lock-pill" id="lock-pill">🔓 Доступно блоков: 1</span>
-    <span id="lock-text">После каждой крутки начисляется <b>+1 блок</b>. Поставленный замок нельзя переставить до кнопки <b>«Рестарт»</b>.</span>
+  <div class="block-bar" id="blockBar">
+    <div class="block-pill" id="blockPill">🔒 ДОСТУПНО БЛОКОВ: 1 (ЗАБЛОК.: 0)</div>
+    <div class="block-msg" id="blockMsg">Можно заблокировать 1 слот(а). Поставленный блок нельзя снять или переставить до «Рестарта».</div>
   </div>
 
-  <div class="bottom-controls">
-    <button type="button" class="spin-all" id="btn-spin-all">🎰 Крутить</button>
-    <button type="button" class="restart-btn" id="btn-restart" title="Снять все блоки и начать заново">🔄 Рестарт</button>
+  <div class="actions">
+    <button class="spin-btn" id="spinBtn" onclick="spinAll()">🎰 КРУТИТЬ</button>
+    <button class="restart-btn" onclick="restartAll()">🔄 РЕСТАРТ</button>
   </div>
 
-  <div class="session-tools">
-    <section class="feature-panel">
-      <h2 class="feature-title">⏱️ Сессия</h2>
-      <div class="session-stats">
-        <div class="stat-box"><div class="stat-label">Время</div><div class="stat-value" id="session-time">00:00:00</div></div>
-        <div class="stat-box"><div class="stat-label">Каток</div><div class="stat-value" id="session-games">0</div></div>
-        <div class="stat-box"><div class="stat-label">Побед</div><div class="stat-value" id="session-wins">0</div></div>
-      </div>
-      <div class="feature-actions">
-        <button type="button" class="feature-btn green" id="btn-add-win">👑 + Победа</button>
-        <button type="button" class="feature-btn" id="btn-reset-session">↺ Сбросить сессию</button>
-      </div>
-      <h2 class="feature-title" style="margin-top:16px">🔄 Обмен с тиммейтом</h2>
-      <div class="player-inputs">
-        <input id="player-one" maxlength="24" value="Игрок 1" aria-label="Имя первого игрока">
-        <input id="player-two" maxlength="24" value="Игрок 2" aria-label="Имя второго игрока">
-      </div>
-      <div class="feature-actions">
-        <button type="button" class="feature-btn green" id="btn-exchange">🎲 Случайный обмен</button>
-      </div>
-      <div class="exchange-result" id="exchange-result">Нажмите кнопку, чтобы получить случайное событие обмена.</div>
-    </section>
-    <section class="feature-panel">
-      <h2 class="feature-title">📚 История сетов и избранное</h2>
-      <div class="history-tabs">
-        <button type="button" class="history-tab active" id="tab-history">Последние 15</button>
-        <button type="button" class="history-tab" id="tab-favorites">⭐ Избранное</button>
-      </div>
-      <div class="history-list" id="history-list"><div class="history-empty">История появится после первой полной прокрутки.</div></div>
-    </section>
+  <div class="session-bar">
+    <div class="sess-items">
+      <span>⏱️ Время: <span class="mono" id="sessTime">00:00</span></span>
+      <button onclick="toggleTimer()" id="timerBtn">⏸️</button>
+      <span>🎮 Каток: <span class="mono" id="sessGames">0</span></span>
+      <span>🏆 Побед: <span class="mono" id="sessWins">0</span> <button onclick="addGame(true)">+1</button></span>
+      <span>💀 Проигрышей: <span class="mono" id="sessLosses">0</span> <button onclick="addGame(false)">+1</button></span>
+      <span>🔥 Винстрик: <span class="mono" id="sessStreak">0</span> (рекорд: <span class="mono" id="sessBest">0</span>)</span>
+    </div>
+    <button onclick="resetSession()">Сбросить сессию</button>
   </div>
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const modes = [
-    {n:"Королевская битва (Стройка)",bg:"linear-gradient(135deg,#1e3c72,#2a5298)",ico:"🏗️",tag:"BATTLE ROYALE"},
-    {n:"Нулевая высота (Zero Build)",bg:"linear-gradient(135deg,#0f2027,#2c5364)",ico:"🛡️",tag:"ZERO BUILD"},
-    {n:"Blitz (Блиц)",bg:"linear-gradient(135deg,#f12711,#f5af19)",ico:"☄️",tag:"BLITZ ROYALE"},
-    {n:"Перезарядка (Reload)",bg:"linear-gradient(135deg,#4b134f,#c94b4b)",ico:"⚡",tag:"RELOAD"},
-    {n:"Перезарядка: Нулевая высота",bg:"linear-gradient(135deg,#3a1c71,#d76d77)",ico:"⚡🛡️",tag:"RELOAD ZB"},
-    {n:"КБ от первого лица (First Person)",bg:"linear-gradient(135deg,#0f9b0f,#000000)",ico:"🎯",tag:"FIRST PERSON BR"},
-    {n:"Рейтинговая КБ (Ranked)",bg:"linear-gradient(135deg,#8e2de2,#4a00e0)",ico:"👑",tag:"RANKED BR"},
-    {n:"Рейтинговая Нулевая высота",bg:"linear-gradient(135deg,#b24592,#f15f79)",ico:"🏆",tag:"RANKED ZB"},
-    {n:"Командная потасовка",bg:"linear-gradient(135deg,#c31432,#240b36)",ico:"⚔️",tag:"TEAM RUMBLE"},
-    {n:"Творческий / Box Fights",bg:"linear-gradient(135deg,#f7971e,#ffd200)",ico:"📦",tag:"CREATIVE"},
-    {n:"Свободный выбор",bg:"linear-gradient(135deg,#00b4db,#0083b0)",ico:"✨",tag:"FREE CHOICE"},
-    {n:"Pillars",bg:"linear-gradient(135deg,#ff512f,#dd2476)",ico:"🏛️",tag:"THE PILLARS"}
-  ];
+const MODES = [
+  { name: "Королевская битва (Стройка)", emoji: "🏗️", tag: "BATTLE ROYALE", bg: "linear-gradient(135deg,#2563eb,#38bdf8)" },
+  { name: "Нулевая высота (Zero Build)", emoji: "🛡️", tag: "ZERO BUILD", bg: "linear-gradient(135deg,#0d9488,#34d399)" },
+  { name: "Перезарядка (Reload)", emoji: "⚡", tag: "RELOAD", bg: "linear-gradient(135deg,#d97706,#facc15)" },
+  { name: "Перезарядка: Нулевая высота", emoji: "🔋", tag: "RELOAD ZERO BUILD", bg: "linear-gradient(135deg,#ea580c,#fb923c)" },
+  { name: "КБ от первого лица (First Person)", emoji: "👁️", tag: "FIRST PERSON", bg: "linear-gradient(135deg,#4f46e5,#818cf8)" },
+  { name: "Blitz (Блиц)", emoji: "☄️", tag: "BLITZ ROYALE", bg: "linear-gradient(135deg,#dc2626,#f97316)" },
+  { name: "Рейтинговая КБ (Ranked)", emoji: "👑", tag: "RANKED BR", bg: "linear-gradient(135deg,#7c3aed,#c084fc)" },
+  { name: "Рейтинговая Нулевая высота", emoji: "🏆", tag: "RANKED ZB", bg: "linear-gradient(135deg,#9333ea,#f472b6)" },
+  { name: "Командная потасовка", emoji: "⚔️", tag: "TEAM RUMBLE", bg: "linear-gradient(135deg,#be123c,#fb7185)" },
+  { name: "Pillars", emoji: "🏛️", tag: "THE PILLARS", bg: "linear-gradient(135deg,#e11d48,#f97316)" },
+  { name: "Свободный выбор", emoji: "✨", tag: "FREE CHOICE", bg: "linear-gradient(135deg,#059669,#10b981)" },
+  { name: "Творческий / Box Fights", emoji: "📦", tag: "CREATIVE", bg: "linear-gradient(135deg,#ca8a04,#eab308)" }
+];
 
-  const squadSizes = [
-    "👤 Соло (1 игрок)",
-    "👥 Дуо (2 игрока)",
-    "👨‍👩‍👦 Трио (3 игрока)",
-    "👨‍👩‍👧‍👦 Отряд (4 игрока)"
-  ];
+const CHALLENGES = [
+  { name: "Без усложнений (Обычная игра)", pct: 16 },
+  { name: "Только один тип оружия", pct: 14, isWeapon: true },
+  { name: "Без хила (только щиты)", pct: 8 },
+  { name: "Без щитов (только хил)", pct: 8 },
+  { name: "Только серое / зелёное оружие", pct: 8 },
+  { name: "Без транспорта и мобильности", pct: 8 },
+  { name: "Максимум 3 слота в инвентаре", pct: 8 },
+  { name: "Без прицеливания (только от бедра)", pct: 7 },
+  { name: "Прыжок в самую горячую точку", pct: 6 },
+  { name: "Без перезарядки (пустое выбрасывать)", pct: 5 },
+  { name: "Игра без звука", pct: 5 },
+  { name: "Только синее оружие (редкое)", pct: 4 },
+  { name: "Пацифист до топ-10", pct: 3 }
+];
 
-  const SINGLE_WEAPON_CHAL = "Только один тип оружия";
-  const NO_CHAL = "Без усложнений (Обычная игра)";
+const WEAPONS = [
+  { name: "Автомат", pct: 25 },
+  { name: "Дробовик", pct: 25 },
+  { name: "ПП", pct: 20 },
+  { name: "Снайперская винтовка", pct: 14 },
+  { name: "Пистолет", pct: 10 },
+  { name: "Специальное", pct: 6 }
+];
 
-  const challenges = [
-    {n:NO_CHAL,p:16,c:"#3fb950"},
-    {n:"Только серое и зелёное оружие",p:12,c:"#58a6ff"},
-    {n:SINGLE_WEAPON_CHAL,p:11,c:"#a371f7"},
-    {n:"Без хила (только щиты или наоборот)",p:10,c:"#79c0ff"},
-    {n:"Без машин и мобильности (пешком)",p:9,c:"#d29922"},
-    {n:"Максимум 2 слота в инвентаре",p:8,c:"#f0883e"},
-    {n:"Без прицеливания (стрельба только от бедра)",p:7,c:"#56d364"},
-    {n:"Прыжок в самую горячую точку (первый крупный город)",p:6,c:"#79c0ff"},
-    {n:"Без перезарядки (пустое оружие выбрасывать)",p:5,c:"#d2a8ff"},
-    {n:"Игра без звука (звук на 0 или без наушников)",p:5,c:"#ffa657"},
-    {n:"Только синее оружие (редкое)",p:4,c:"#38bdf8"},
-    {n:"Лут только с врагов (1-й килл киркой)",p:4,c:"#f85149"},
-    {n:"Пацифист до топ-10 (нельзя стрелять до топ-10)",p:3,c:"#ff7b72"}
-  ];
+const TEAMS = ["Соло (1 игрок)", "Дуо (2 игрока)", "Трио (3 игрока)", "Отряд (4 игрока)"];
+const TRIGGERS = [
+  "После каждого килла поменять слот оружия",
+  "Не лутать сундуки до первого килла",
+  "При получении урона по ХП — прожать эмоцию",
+  "Нельзя открывать карту в матче",
+  "После нока врага — перезарядить всё оружие",
+  "Нельзя поднимать лут с земли (только сундуки)"
+];
+const DROPS = ["Горячая точка (первый город)", "Край карты", "Центр зоны", "Безымянная локация", "Свободная высадка"];
+const COLORS = ["Чёрно-белый стиль", "Золотой стиль", "Неон / Киберпанк", "Ледяной / Зимний", "Огненный / Красный", "Токсично-зелёный", "Фиолетовый / Тёмный", "Максимально яркий"];
 
-  const weaponTypes = [
-    {n:"🎯 Автомат (Штурмовая винтовка)",p:25,c:"#3fb950"},
-    {n:"💥 Дробовик",p:25,c:"#58a6ff"},
-    {n:"🔫 ПП (Пистолет-пулемёт)",p:20,c:"#79c0ff"},
-    {n:"🔭 Снайперская винтовка",p:14,c:"#d2a8ff"},
-    {n:"🔫 Пистолет",p:10,c:"#f0883e"},
-    {n:"🚀 Специальное",p:6,c:"#f85149"}
-  ];
+const state = {
+  sourceMode: "num",
+  opts: { secondChal: false, matchTrig: false, dropSpot: false, alwaysWep: false, wrapOn: true },
+  locks: {},
+  availBlocks: 1,
+  wepUnlocked: false,
+  history: [],
+  favs: [],
+  sess: { sec: 0, running: true, games: 0, wins: 0, losses: 0, streak: 0, best: 0 }
+};
 
-  const slotIds = ['skin','backpack','pickaxe','glider','contrail','kicks','pet','wrap'];
-  const optionalSlotGenitive = {
-    backpack: 'Бекпака',
-    contrail: 'Следа падения',
-    kicks: 'Кроссовок',
-    pet: 'Питомца',
-    wrap: 'Обёртки'
+function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function weightedPick(list) {
+  const total = list.reduce((s, x) => s + x.pct, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < list.length; i++) {
+    r -= list[i].pct;
+    if (r <= 0) return list[i];
+  }
+  return list[0];
+}
+
+function setSourceMode(m) {
+  state.sourceMode = m;
+  document.getElementById("btnModeNum").classList.toggle("active", m === "num");
+  document.getElementById("btnModeName").classList.toggle("active", m === "name");
+  document.getElementById("btnModeColor").classList.toggle("active", m === "color");
+  ["skin","back","pick","glid","contrail","kicks","pet","wrap"].forEach(k => {
+    if (!state.locks[k]) {
+      if (k === "wrap" && !state.opts.wrapOn) return;
+      animateSlot(k, () => rollItem(k));
+    }
+  });
+}
+
+function toggleTab(id) {
+  const el = document.getElementById(id);
+  const wasOpen = el.classList.contains("open");
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("open"));
+  if (!wasOpen) el.classList.add("open");
+}
+
+function toggleOpt(key) {
+  state.opts[key] = !state.opts[key];
+  const map = { secondChal: "cardSecondChal", matchTrig: "cardMatchTrig", dropSpot: "cardDropSpot", alwaysWep: "cardAlwaysWep", wrapOn: "cardWrapOn" };
+  document.getElementById(map[key]).classList.toggle("on", state.opts[key]);
+  document.getElementById("slot-chal2").classList.toggle("hidden", !state.opts.secondChal);
+  document.getElementById("slot-trig").classList.toggle("hidden", !state.opts.matchTrig);
+  document.getElementById("slot-drop").classList.toggle("hidden", !state.opts.dropSpot);
+  if (key === "wrapOn") {
+    document.getElementById("wrapOverlay").classList.toggle("fade-out", state.opts.wrapOn);
+    if (!state.opts.wrapOn && state.locks.wrap) {
+      delete state.locks.wrap;
+      state.availBlocks++;
+      updateLockUI("wrap");
+      updateBlocksUI();
+    }
+  }
+  if (key === "alwaysWep") checkWeaponUnlock();
+}
+
+function getGenitive(key) {
+  const g = { back: "Бекпака", contrail: "Следа падения", kicks: "Кроссовок", pet: "Питомца", wrap: "Обёртки" };
+  return g[key] || "";
+}
+
+function rollItem(key) {
+  const optional = ["back", "contrail", "kicks", "pet", "wrap"];
+  const emptyPct = Math.max(0, Math.min(100, parseInt(document.getElementById("emptyPct").value || "25", 10)));
+  if (optional.includes(key) && Math.random() * 100 < emptyPct) {
+    return "без «" + getGenitive(key) + "»";
+  }
+  if (state.sourceMode === "color") return rand(COLORS);
+  if (state.sourceMode === "name") {
+    const idMap = { skin:"listSkin", back:"listBack", pick:"listPick", glid:"listGlid", contrail:"listContrail", kicks:"listKicks", pet:"listPet", wrap:"listWrap" };
+    const raw = document.getElementById(idMap[key]).value.trim();
+    if (raw) {
+      const items = raw.split(",").map(s => s.trim()).filter(Boolean);
+      if (items.length) return rand(items);
+    }
+  }
+  const cntMap = { skin:"cntSkin", back:"cntBack", pick:"cntPick", glid:"cntGlid", contrail:"cntContrail", kicks:"cntKicks", pet:"cntPet", wrap:"cntWrap" };
+  const max = Math.max(1, parseInt(document.getElementById(cntMap[key]).value || "50", 10));
+  return "#" + (Math.floor(Math.random() * max) + 1);
+}
+
+function setModeBanner(m) {
+  document.getElementById("val-mode").textContent = m.name;
+  document.getElementById("bannerEmoji").textContent = m.emoji;
+  document.getElementById("bannerTag").textContent = m.tag;
+  document.getElementById("modeBanner").style.background = m.bg;
+}
+
+function rollSlotValue(key) {
+  if (key === "mode") { setModeBanner(rand(MODES)); return; }
+  if (key === "team") { document.getElementById("val-team").textContent = rand(TEAMS); return; }
+  if (key === "rounds") {
+    const r = Math.floor(Math.random() * 5) + 1;
+    document.getElementById("val-rounds").textContent = r + (r === 1 ? " раунд" : r < 5 ? " раунда" : " раундов");
+    return;
+  }
+  if (key === "chal") {
+    const c = weightedPick(CHALLENGES);
+    document.getElementById("lbl-chal").textContent = "🔥 УСЛОЖНЕНИЕ (ШАНС " + c.pct + "%)";
+    document.getElementById("val-chal").textContent = c.name;
+    checkWeaponUnlock();
+    return;
+  }
+  if (key === "chal2") {
+    const c1 = document.getElementById("val-chal").textContent;
+    const pool = CHALLENGES.filter(x => !x.name.startsWith("Без усложнений") && x.name !== c1);
+    const c = weightedPick(pool);
+    document.getElementById("lbl-chal2").textContent = "🔥 УСЛОЖНЕНИЕ #2 (" + c.pct + "%)";
+    document.getElementById("val-chal2").textContent = c.name;
+    checkWeaponUnlock();
+    return;
+  }
+  if (key === "trig") { document.getElementById("val-trig").textContent = rand(TRIGGERS); return; }
+  if (key === "drop") { document.getElementById("val-drop").textContent = rand(DROPS); return; }
+  if (key === "wep") {
+    const w = weightedPick(WEAPONS);
+    document.getElementById("lbl-wep").textContent = "🔫 ТИП ОРУЖИЯ (" + w.pct + "%)";
+    document.getElementById("val-wep").textContent = w.name;
+    return;
+  }
+  if (key === "emote") {
+    document.getElementById("val-emote").textContent = "Слот колеса #" + (Math.floor(Math.random() * 8) + 1);
+    return;
+  }
+  document.getElementById("val-" + key).textContent = rollItem(key);
+}
+
+function checkWeaponUnlock() {
+  const c1 = document.getElementById("val-chal").textContent === "Только один тип оружия";
+  const c2 = state.opts.secondChal && document.getElementById("val-chal2").textContent === "Только один тип оружия";
+  const shouldOpen = state.opts.alwaysWep || c1 || c2;
+  const ov = document.getElementById("wepOverlay");
+  const ic = document.getElementById("wepLockIcon");
+  if (shouldOpen && !state.wepUnlocked) {
+    state.wepUnlocked = true;
+    ic.textContent = "🔓";
+    ic.classList.add("fly-away");
+    ov.classList.add("fade-out");
+    animateSlot("wep", () => rollSlotValue("wep"));
+  } else if (!shouldOpen && state.wepUnlocked) {
+    state.wepUnlocked = false;
+    ic.textContent = "🔒";
+    ic.classList.remove("fly-away");
+    ov.classList.remove("fade-out");
+    if (state.locks.wep) {
+      delete state.locks.wep;
+      state.availBlocks++;
+      updateLockUI("wep");
+      updateBlocksUI();
+    }
+  }
+}
+
+function animateSlot(key, finalFn) {
+  const el = document.getElementById("val-" + key);
+  if (!el) return;
+  el.classList.add("rolling");
+  let ticks = 0;
+  const iv = setInterval(() => {
+    rollSlotValue(key);
+    ticks++;
+    if (ticks >= 7) {
+      clearInterval(iv);
+      el.classList.remove("rolling");
+      if (finalFn) finalFn();
+    }
+  }, 45);
+}
+
+function rerollOne(key) {
+  if (key === "wep" && !state.wepUnlocked) return;
+  if (key === "wrap" && !state.opts.wrapOn) return;
+  animateSlot(key);
+}
+
+function toggleLock(key) {
+  if (key === "wep" && !state.wepUnlocked) return;
+  if (key === "wrap" && !state.opts.wrapOn) return;
+  const bar = document.getElementById("blockBar");
+  const msg = document.getElementById("blockMsg");
+  if (state.locks[key]) {
+    msg.textContent = "⚠️ Поставленный блок нельзя снять или переставить до нажатия «Рестарт»!";
+    bar.classList.remove("shake"); void bar.offsetWidth; bar.classList.add("shake");
+    return;
+  }
+  if (state.availBlocks <= 0) {
+    msg.textContent = "🚫 В текущей крутке блоки закончились! Нажмите «Крутить» (+1 блок) или «Рестарт».";
+    bar.classList.remove("shake"); void bar.offsetWidth; bar.classList.add("shake");
+    return;
+  }
+  state.locks[key] = true;
+  state.availBlocks--;
+  updateLockUI(key);
+  updateBlocksUI("🔒 Слот заблокирован! Осталось доступных блоков: " + state.availBlocks + ".");
+}
+
+function updateLockUI(key) {
+  const btn = document.getElementById("lock-" + key);
+  if (!btn) return;
+  const locked = !!state.locks[key];
+  btn.textContent = locked ? "🔒" : "🔓";
+  btn.classList.toggle("locked", locked);
+}
+
+function updateBlocksUI(customMsg) {
+  const lockedCnt = Object.keys(state.locks).length;
+  document.getElementById("blockPill").textContent = "🔒 ДОСТУПНО БЛОКОВ: " + state.availBlocks + " (ЗАБЛОК.: " + lockedCnt + ")";
+  if (customMsg) document.getElementById("blockMsg").textContent = customMsg;
+  else document.getElementById("blockMsg").textContent = "Можно заблокировать " + state.availBlocks + " слот(а). Поставленный блок нельзя снять или переставить до «Рестарта».";
+}
+
+function spinAll() {
+  const keys = ["mode","team","rounds","chal","skin","back","pick","glid","contrail","kicks","pet","emote"];
+  if (state.opts.secondChal) keys.push("chal2");
+  if (state.opts.matchTrig) keys.push("trig");
+  if (state.opts.dropSpot) keys.push("drop");
+  if (state.opts.wrapOn) keys.push("wrap");
+  if (state.wepUnlocked) keys.push("wep");
+
+  keys.forEach(k => {
+    if (!state.locks[k]) animateSlot(k);
+  });
+
+  state.availBlocks++;
+  updateBlocksUI("✨ Крутка выполнена! Начислен +1 блок (доступно: " + state.availBlocks + ").");
+
+  setTimeout(() => {
+    saveHistory();
+  }, 360);
+}
+
+function restartAll() {
+  Object.keys(state.locks).forEach(k => {
+    delete state.locks[k];
+    updateLockUI(k);
+  });
+  state.availBlocks = 1;
+  updateBlocksUI("🔄 Рестарт выполнен! Все замки сняты, доступно блоков: 1.");
+  spinAll();
+  state.availBlocks = 1;
+  updateBlocksUI("🔄 Рестарт выполнен! Все замки сняты, доступно блоков: 1.");
+}
+
+function getCurrentSnap() {
+  return {
+    id: Date.now(),
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    mode: document.getElementById("val-mode").textContent,
+    team: document.getElementById("val-team").textContent,
+    chal: document.getElementById("val-chal").textContent,
+    skin: document.getElementById("val-skin").textContent,
+    pick: document.getElementById("val-pick").textContent,
+    note: ""
   };
-  const baseIds = ['mode','squad','rounds','chal','skin','backpack','pickaxe','glider','contrail','kicks','pet','wrap'];
-  const mainItems = [
-    {id:'skin',t:'🧍 Скин'},
-    {id:'backpack',t:'🎒 Бекпак'},
-    {id:'pickaxe',t:'⛏️ Кирка'},
-    {id:'glider',t:'🪂 Дельтаплан'}
-  ];
-  const extraItems = [
-    {id:'contrail',t:'🌠 След падения'},
-    {id:'kicks',t:'👟 Кроссовки'},
-    {id:'pet',t:'🐾 Питомец'},
-    {id:'wrap',t:'🎨 Обёртка на оружие'}
-  ];
+}
 
-  const locks = {mode:false,squad:false,rounds:false,chal:false,chal2:false,weapon:false};
-  const timers = {};
-  let availableLocks = 1;
-  let sourceMode = 'num';
-  let toastTimer = null;
-  let isWeaponUnlocked = false;
-  let fallAnimTimer = null;
-  let secondChalEnabled = false;
-  let alwaysWeaponEnabled = false;
-  let currentChal1 = "";
-  let currentChal2 = "";
-
-  function getActiveIds() {
-    let ids = baseIds.slice();
-    if (secondChalEnabled) ids.push('chal2');
-    if (isWeaponUnlocked) ids.push('weapon');
-    return ids;
-  }
-
-  function getAllPossibleIds() {
-    return baseIds.concat(['chal2', 'weapon']);
-  }
-
-  function checkWeaponCondition() {
-    const hasSingleWeapon = alwaysWeaponEnabled || (currentChal1 === SINGLE_WEAPON_CHAL) || (secondChalEnabled && currentChal2 === SINGLE_WEAPON_CHAL);
-    setWeaponUnlocked(hasSingleWeapon);
-  }
-
-  function setSecondChalEnabled(enabled) {
-    secondChalEnabled = enabled;
-    const c2Card = document.getElementById('c-chal2');
-    if (enabled) {
-      c2Card.classList.add('visible');
-      spin('chal2', false);
-    } else {
-      c2Card.classList.remove('visible');
-      currentChal2 = "";
-      if (locks.chal2) {
-        locks.chal2 = false;
-        availableLocks++;
-      }
-      checkWeaponCondition();
-    }
-    updateLockUI();
-  }
-
-  function setAlwaysWeaponEnabled(enabled) {
-    alwaysWeaponEnabled = enabled;
-    checkWeaponCondition();
-    updateLockUI();
-  }
-
-  document.getElementById('chk-second-chal').addEventListener('change', function(e) {
-    setSecondChalEnabled(e.target.checked);
-  });
-
-  document.getElementById('chk-always-weapon').addEventListener('change', function(e) {
-    setAlwaysWeaponEnabled(e.target.checked);
-  });
-
-  function getEmptyExtraChance() {
-    const raw = parseFloat(document.getElementById('empty-extra-chance').value);
-    if (isNaN(raw)) return 25;
-    return Math.max(0, Math.min(100, raw));
-  }
-
-  function updateExtraOddsTable() {
-    const emptyPct = getEmptyExtraChance();
-    const itemPct = +(100 - emptyPct).toFixed(1);
-    const eUl = document.getElementById('extra-odds-ul');
-    eUl.innerHTML =
-      '<li><span>без «Бекпака» / «Следа падения» / «Кроссовок» / «Питомца» / «Обёртки»</span><span class="chance-badge" style="color:#8b949e">' + emptyPct + '%</span></li>' +
-      '<li><span>Выпадение предмета из шкафчика</span><span class="chance-badge" style="color:#79c0ff">' + itemPct + '%</span></li>';
-  }
-
-  document.getElementById('empty-extra-chance').addEventListener('input', updateExtraOddsTable);
-  updateExtraOddsTable();
-
-  document.getElementById('modes-count').textContent = modes.length;
-  const eachPct = (100 / modes.length).toFixed(1);
-  document.getElementById('mode-each-prob').textContent = 'Всего: ' + modes.length + ' шт. (по ~' + eachPct + '% на каждый)';
-  const modesGrid = document.getElementById('modes-grid');
-  modes.forEach(function(m) {
-    const card = document.createElement('div');
-    card.className = 'mode-item-card';
-    card.innerHTML =
-      '<div class="mode-item-badge" style="background:' + m.bg + '">' + m.ico + '</div>' +
-      '<div class="mode-item-info">' +
-        '<span class="mode-item-name">' + m.n + '</span>' +
-        '<span class="mode-item-tag">' + m.tag + '</span>' +
-      '</div>';
-    modesGrid.appendChild(card);
-  });
-
-  function setWeaponUnlocked(unlock) {
-    const wCard = document.getElementById('c-weapon');
-    const lockIcon = document.getElementById('seal-lock-icon');
-
-    if (unlock && !isWeaponUnlocked) {
-      isWeaponUnlocked = true;
-      clearTimeout(fallAnimTimer);
-
-      lockIcon.textContent = '🔓';
-      wCard.classList.remove('sealed', 'unlocked-state', 'glow-burst');
-      void wCard.offsetWidth;
-      wCard.classList.add('falling', 'glow-burst');
-
-      spin('weapon', false);
-
-      fallAnimTimer = setTimeout(function() {
-        wCard.classList.remove('falling');
-        wCard.classList.add('unlocked-state');
-        lockIcon.textContent = '🔒';
-      }, 850);
-
-    } else if (!unlock && isWeaponUnlocked) {
-      isWeaponUnlocked = false;
-      clearTimeout(fallAnimTimer);
-      wCard.classList.remove('unlocked-state', 'falling', 'glow-burst');
-      wCard.classList.add('sealed');
-      lockIcon.textContent = '🔒';
-      document.getElementById('r-weapon').textContent = 'Любое оружие';
-      document.getElementById('weapon-prob').textContent = '—';
-      document.getElementById('weapon-prob').style.color = '#8b949e';
-
-      if (locks.weapon) {
-        locks.weapon = false;
-        availableLocks++;
-      }
-      updateLockUI();
-    }
-  }
-
-  function formatRounds(n) {
-    if (n === 1) return '1 раунд';
-    if (n >= 2 && n <= 4) return n + ' раунда';
-    return n + ' раундов';
-  }
-
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    document.getElementById('toast-msg').textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function() {
-      toast.classList.remove('show');
-    }, 2800);
-  }
-
-  function renderCards(list, elId) {
-    const el = document.getElementById(elId);
-    list.forEach(function(i) {
-      locks[i.id] = false;
-      const div = document.createElement('div');
-      div.className = 'card ' + i.id;
-      div.id = 'c-' + i.id;
-      div.innerHTML =
-        '<div class="info"><span class="title">' + i.t + '</span><span class="val" id="r-' + i.id + '">—</span></div>' +
-        '<div class="acts">' +
-          '<button type="button" class="btn" data-lock="' + i.id + '" id="l-' + i.id + '" title="Заблокировать навсегда до рестарта">🔓</button>' +
-          '<button type="button" class="btn" data-spin="' + i.id + '" title="Реролл">🔄</button>' +
-        '</div>';
-      el.appendChild(div);
-    });
-  }
-
-  renderCards(mainItems, 'sec-main');
-  renderCards(extraItems, 'sec-extra');
-
-  document.getElementById('chal-total-count').textContent = challenges.length;
-  const ul = document.getElementById('odds-ul');
-  challenges.forEach(function(ch) {
-    const li = document.createElement('li');
-    li.innerHTML = '<span>' + ch.n + '</span><span class="chance-badge" style="color:' + ch.c + '">' + ch.p + '%</span>';
-    ul.appendChild(li);
-  });
-
-  const wUl = document.getElementById('weapon-odds-ul');
-  weaponTypes.forEach(function(wt) {
-    const li = document.createElement('li');
-    li.innerHTML = '<span>' + wt.n + '</span><span class="chance-badge" style="color:' + wt.c + '">' + wt.p + '%</span>';
-    wUl.appendChild(li);
-  });
-
-  function updateLockUI() {
-    const activeIds = getActiveIds();
-    let lockedCount = 0;
-    activeIds.forEach(function(id) {
-      if (locks[id]) lockedCount++;
-    });
-
-    getAllPossibleIds().forEach(function(id) {
-      const card = document.getElementById('c-' + id);
-      const btn = document.getElementById('l-' + id);
-      const isThisLocked = locks[id];
-      card.classList.toggle('locked', isThisLocked);
-      btn.classList.toggle('active', isThisLocked);
-      btn.classList.toggle('disabled', !isThisLocked && availableLocks <= 0);
-      btn.textContent = isThisLocked ? '🔒' : '🔓';
-    });
-
-    const banner = document.getElementById('lock-banner');
-    const pill = document.getElementById('lock-pill');
-    const text = document.getElementById('lock-text');
-
-    if (availableLocks <= 0) {
-      banner.classList.add('empty-locks');
-      pill.textContent = '🚫 Блоков: 0 (Заблок.: ' + lockedCount + ')';
-      text.innerHTML = 'Блоки закончились! Нажми <b>«Крутить»</b> (+1 блок) или <b>«Рестарт»</b>, чтобы сбросить все замки.';
-    } else {
-      banner.classList.remove('empty-locks');
-      pill.textContent = '🔓 Доступно блоков: ' + availableLocks + ' (Заблок.: ' + lockedCount + ')';
-      text.innerHTML = 'Можно заблокировать <b>' + availableLocks + '</b> слот(а). Поставленный блок нельзя снять или переставить до <b>«Рестарта»</b>.';
-    }
-  }
-
-  function tgl(id) {
-    if (id === 'weapon' && !isWeaponUnlocked) return;
-    if (id === 'chal2' && !secondChalEnabled) return;
-
-    if (locks[id]) {
-      const btn = document.getElementById('l-' + id);
-      btn.classList.remove('shake');
-      void btn.offsetWidth;
-      btn.classList.add('shake');
-      showToast('Этот слот уже заблокирован! Переставить или снять блок можно только кнопкой «Рестарт».');
-      return;
-    }
-
-    if (availableLocks <= 0) {
-      const banner = document.getElementById('lock-banner');
-      banner.classList.remove('shake');
-      void banner.offsetWidth;
-      banner.classList.add('shake');
-      showToast('Блоки в этой крутке закончились! Нажми «Крутить», чтобы получить +1 блок.');
-      return;
-    }
-
-    locks[id] = true;
-    availableLocks--;
-    updateLockUI();
-  }
-
-  function restartAll() {
-    getAllPossibleIds().forEach(function(id) {
-      locks[id] = false;
-    });
-    availableLocks = 1;
-    updateLockUI();
-    spinAll(false, false);
-    showToast('Рестарт выполнен: все блоки сняты, доступен 1 новый блок!');
-  }
-
-  function parseList(id) {
-    const raw = document.getElementById('list-' + id).value;
-    return raw.split(/[\n,]+/).map(function(s) { return s.trim(); }).filter(Boolean);
-  }
-
-  function updateCounts() {
-    slotIds.forEach(function(id) {
-      document.getElementById('cnt-' + id).textContent = parseList(id).length + ' шт.';
-    });
-  }
-
-  function saveCustomLists(switchToList) {
-    const data = {};
-    slotIds.forEach(function(id) {
-      data[id] = document.getElementById('list-' + id).value;
-    });
-    try { window.localStorage.setItem('fn_roulette_lists', JSON.stringify(data)); } catch (e) {}
-    updateCounts();
-    if (switchToList) {
-      setSource('list');
-      document.getElementById('custom').classList.remove('open');
-    }
-  }
-
-  function loadCustomLists() {
-    try {
-      const saved = window.localStorage.getItem('fn_roulette_lists');
-      if (saved) {
-        const data = JSON.parse(saved);
-        slotIds.forEach(function(id) {
-          if (data[id]) document.getElementById('list-' + id).value = data[id];
-        });
-      }
-    } catch (e) {}
-    slotIds.forEach(function(id) {
-      document.getElementById('list-' + id).addEventListener('input', function() {
-        updateCounts();
-        saveCustomLists(false);
-      });
-    });
-    updateCounts();
-  }
-
-  function setSource(mode) {
-    sourceMode = mode;
-    document.getElementById('sw-num').classList.toggle('active', mode === 'num');
-    document.getElementById('sw-list').classList.toggle('active', mode === 'list');
-    spinAll(false, false);
-  }
-
-  function tglPanel(id) {
-    const p = document.getElementById(id);
-    const wasOpen = p.classList.contains('open');
-    document.querySelectorAll('.panel').forEach(function(x) { x.classList.remove('open'); });
-    if (!wasOpen) p.classList.add('open');
-  }
-
-  function pickWeighted(list) {
-    const total = list.reduce(function(sum, item) { return sum + item.p; }, 0);
-    let r = Math.random() * total, acc = 0;
-    for (let k = 0; k < list.length; k++) {
-      acc += list[k].p;
-      if (r <= acc) return list[k];
-    }
-    return list[0];
-  }
-
-  function setModeVisual(m) {
-    const b = document.getElementById('mode-img');
-    b.style.background = m.bg;
-    b.innerHTML =
-      '<svg width="100%" height="105" viewBox="0 0 400 105" preserveAspectRatio="none" style="position:absolute;inset:0;opacity:.22">' +
-        '<circle cx="340" cy="20" r="65" fill="#fff"/>' +
-        '<polygon points="0,105 120,30 240,105" fill="#000"/>' +
-      '</svg>' +
-      '<div style="position:relative;text-align:center">' +
-        '<div style="font-size:34px;line-height:1">' + m.ico + '</div>' +
-        '<div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-top:6px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:6px">' + m.tag + '</div>' +
-      '</div>';
-  }
-
-  function spin(id, force) {
-    if (id === 'weapon' && !isWeaponUnlocked) return;
-    if (id === 'chal2' && !secondChalEnabled) return;
-    if (locks[id] && !force) return;
-    if (locks[id] && force) {
-      showToast('Этот слот заблокирован! Нажми «Рестарт», чтобы разблокировать.');
-      return;
-    }
-    const c = document.getElementById('c-' + id);
-    const v = document.getElementById('r-' + id);
-    clearTimeout(timers[id]);
-    c.classList.remove('dropped');
-    c.classList.add('rolling');
-    let s = 0;
-
-    function show(isFinal) {
-      if (id === 'mode') {
-        const m = modes[Math.floor(Math.random() * modes.length)];
-        v.textContent = m.n;
-        setModeVisual(m);
-      } else if (id === 'squad') {
-        v.textContent = squadSizes[Math.floor(Math.random() * squadSizes.length)];
-      } else if (id === 'rounds') {
-        const rNum = Math.floor(Math.random() * 5) + 1;
-        v.textContent = formatRounds(rNum);
-      } else if (id === 'chal') {
-        const ch = pickWeighted(challenges);
-        v.textContent = ch.n;
-        const prob = document.getElementById('chal-prob');
-        prob.textContent = 'шанс ' + ch.p + '%';
-        prob.style.color = ch.c;
-        if (isFinal) {
-          currentChal1 = ch.n;
-          checkWeaponCondition();
-          if (secondChalEnabled && !locks.chal2 && currentChal2 === currentChal1) {
-            spin('chal2', false);
-          }
-        }
-      } else if (id === 'chal2') {
-        const pool = challenges.filter(function(item) {
-          return item.n !== NO_CHAL && item.n !== currentChal1;
-        });
-        const ch2 = pickWeighted(pool.length > 0 ? pool : challenges);
-        v.textContent = ch2.n;
-        const prob2 = document.getElementById('chal2-prob');
-        prob2.textContent = 'шанс ' + ch2.p + '%';
-        prob2.style.color = ch2.c;
-        if (isFinal) {
-          currentChal2 = ch2.n;
-          checkWeaponCondition();
-        }
-      } else if (id === 'weapon') {
-        const wt = pickWeighted(weaponTypes);
-        v.textContent = wt.n;
-        const wProb = document.getElementById('weapon-prob');
-        wProb.textContent = 'шанс ' + wt.p + '%';
-        wProb.style.color = wt.c;
-      } else {
-        if (optionalSlotGenitive[id]) {
-          const emptyChance = getEmptyExtraChance();
-          if (Math.random() * 100 < emptyChance) {
-            v.textContent = 'без «' + optionalSlotGenitive[id] + '»';
-            v.classList.add('empty-slot');
-            return;
-          }
-        }
-        v.classList.remove('empty-slot');
-
-        if (sourceMode === 'list') {
-          const arr = parseList(id);
-          v.textContent = arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : '(список пуст)';
-        } else {
-          const m = parseInt(document.getElementById('max-' + id).value, 10) || 1;
-          v.textContent = '#' + (Math.floor(Math.random() * Math.max(1, m)) + 1);
-        }
-      }
-    }
-
-    function tick() {
-      s++;
-      const isFinal = (s >= 14);
-      show(isFinal);
-      if (!isFinal) {
-        timers[id] = setTimeout(tick, 28 + Math.pow(s, 1.8) * 3);
-      } else {
-        c.classList.remove('rolling');
-        void c.offsetWidth;
-        c.classList.add('dropped');
-      }
-    }
-    tick();
-  }
-
-  function spinAll(grantBlock, countAsGame) {
-    const activeIds = getActiveIds();
-    const unlockedIds = activeIds.filter(function(id) { return !locks[id]; });
-    if (unlockedIds.length === 0) {
-      showToast('Все слоты уже заблокированы! Нажми «Рестарт», чтобы начать заново.');
-      return;
-    }
-
-    if (grantBlock) {
-      const maxPossible = unlockedIds.length;
-      if (availableLocks < maxPossible) {
-        availableLocks++;
-      }
-      updateLockUI();
-    }
-
-    unlockedIds.forEach(function(id, idx) {
-      setTimeout(function() { spin(id, false); }, idx * 65);
-    });
-
-    if (countAsGame) {
-      clearTimeout(snapshotTimer);
-      snapshotTimer = setTimeout(function() {
-        sessionGames++;
-        updateSessionDisplay();
-        saveSetToHistory();
-      }, 4500);
-    }
-  }
-
-
-  // Дополнительные функции: история сетов, избранное, обмен и статистика сессии.
-  const HISTORY_KEY = 'fn_roulette_history_v1';
-  const FAVORITES_KEY = 'fn_roulette_favorites_v1';
-  let setHistory = [];
-  let favoriteSets = [];
-  let historyView = 'history';
-  let sessionStartedAt = Date.now();
-  let sessionElapsedBeforePause = 0;
-  let sessionGames = 0;
-  let sessionWins = 0;
-  let snapshotTimer = null;
-
-  function readStoredArray(key) {
-    try {
-      const value = JSON.parse(localStorage.getItem(key) || '[]');
-      return Array.isArray(value) ? value : [];
-    } catch (e) { return []; }
-  }
-
-  function saveStoredArray(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-  }
-
-  function getCurrentSet() {
-    const ids = getActiveIds();
-    const result = {};
-    ids.forEach(function(id) {
-      const node = document.getElementById('r-' + id);
-      if (node && node.textContent && node.textContent !== '—') {
-        result[id] = node.textContent;
-      }
-    });
-    return result;
-  }
-
-  function renderHistory() {
-    const host = document.getElementById('history-list');
-    const items = historyView === 'favorites' ? favoriteSets : setHistory;
-    document.getElementById('tab-history').classList.toggle('active', historyView === 'history');
-    document.getElementById('tab-favorites').classList.toggle('active', historyView === 'favorites');
-    host.innerHTML = '';
-    if (!items.length) {
-      host.innerHTML = '<div class="history-empty">' +
-        (historyView === 'favorites' ? 'Пока нет избранных сетов. Нажмите ⭐ у понравившегося результата.' : 'История появится после первой полной прокрутки.') +
-        '</div>';
-      return;
-    }
-    items.forEach(function(item) {
-      const card = document.createElement('div');
-      card.className = 'history-item';
-      const head = document.createElement('div');
-      head.className = 'history-head';
-      const name = document.createElement('span');
-      name.className = 'history-name';
-      name.textContent = new Date(item.createdAt).toLocaleString('ru-RU');
-      const star = document.createElement('button');
-      star.type = 'button';
-      star.className = 'history-star' + (favoriteSets.some(function(f) { return f.id === item.id; }) ? ' saved' : '');
-      star.textContent = favoriteSets.some(function(f) { return f.id === item.id; }) ? '★' : '☆';
-      star.title = 'Добавить или убрать из избранного';
-      star.addEventListener('click', function() { toggleFavorite(item); });
-      head.appendChild(name);
-      head.appendChild(star);
-      const lines = document.createElement('div');
-      lines.className = 'history-lines';
-      Object.keys(item.values || {}).forEach(function(key) {
-        const line = document.createElement('div');
-        line.textContent = (historyLabels[key] || key) + ': ' + item.values[key];
-        lines.appendChild(line);
-      });
-      card.appendChild(head);
-      card.appendChild(lines);
-      host.appendChild(card);
-    });
-  }
-
-  const historyLabels = {
-    mode:'Режим', squad:'Команда', rounds:'Раунды', chal:'Усложнение',
-    chal2:'Усложнение #2', weapon:'Тип оружия', skin:'Скин',
-    backpack:'Бекпак', pickaxe:'Кирка', glider:'Дельтаплан',
-    contrail:'След падения', kicks:'Кроссовки', pet:'Питомец', wrap:'Обёртка'
-  };
-
-  function toggleFavorite(item) {
-    const index = favoriteSets.findIndex(function(f) { return f.id === item.id; });
-    if (index >= 0) favoriteSets.splice(index, 1);
-    else favoriteSets.unshift(item);
-    saveStoredArray(FAVORITES_KEY, favoriteSets);
-    renderHistory();
-  }
-
-  function saveSetToHistory() {
-    const values = getCurrentSet();
-    if (!Object.keys(values).length) return;
-    setHistory.unshift({id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7), createdAt: Date.now(), values: values});
-    setHistory = setHistory.slice(0, 15);
-    saveStoredArray(HISTORY_KEY, setHistory);
-    renderHistory();
-  }
-
-  function updateSessionDisplay() {
-    const seconds = Math.floor((sessionElapsedBeforePause + (Date.now() - sessionStartedAt)) / 1000);
-    const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
-    const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
-    const s = String(seconds % 60).padStart(2, '0');
-    document.getElementById('session-time').textContent = h + ':' + m + ':' + s;
-    document.getElementById('session-games').textContent = sessionGames;
-    document.getElementById('session-wins').textContent = sessionWins;
-  }
-
-  function resetSession() {
-    sessionStartedAt = Date.now();
-    sessionElapsedBeforePause = 0;
-    sessionGames = 0;
-    sessionWins = 0;
-    updateSessionDisplay();
-  }
-
-  function triggerTeamExchange() {
-    const players = [
-      (document.getElementById('player-one').value || 'Игрок 1').trim(),
-      (document.getElementById('player-two').value || 'Игрок 2').trim()
-    ];
-    const values = getCurrentSet();
-    const available = Object.keys(values).filter(function(key) {
-      return key !== 'mode' && key !== 'squad' && key !== 'rounds' && values[key] && values[key] !== '(список пуст)';
-    });
-    const output = document.getElementById('exchange-result');
-    if (!available.length) {
-      output.textContent = 'Сначала прокрутите рулетку, чтобы появились предметы для обмена.';
-      return;
-    }
-    const key = available[Math.floor(Math.random() * available.length)];
-    const from = Math.floor(Math.random() * 2);
-    const to = 1 - from;
-    output.textContent = players[from] + ' отдаёт ' + players[to] + ' свой результат: ' +
-      (historyLabels[key] || key) + ' — «' + values[key] + '».';
-  }
-
-  setHistory = readStoredArray(HISTORY_KEY).slice(0, 15);
-  favoriteSets = readStoredArray(FAVORITES_KEY);
+function saveHistory() {
+  state.history.unshift(getCurrentSnap());
+  if (state.history.length > 15) state.history.pop();
   renderHistory();
-  updateSessionDisplay();
-  setInterval(updateSessionDisplay, 1000);
-  document.getElementById('btn-add-win').addEventListener('click', function() {
-    sessionWins++;
-    updateSessionDisplay();
-  });
-  document.getElementById('btn-reset-session').addEventListener('click', resetSession);
-  document.getElementById('btn-exchange').addEventListener('click', triggerTeamExchange);
-  document.getElementById('tab-history').addEventListener('click', function() {
-    historyView = 'history'; renderHistory();
-  });
-  document.getElementById('tab-favorites').addEventListener('click', function() {
-    historyView = 'favorites'; renderHistory();
-  });
+}
 
+function toggleFav(id) {
+  const idx = state.favs.findIndex(x => x.id === id);
+  if (idx >= 0) {
+    state.favs.splice(idx, 1);
+  } else {
+    const item = state.history.find(x => x.id === id);
+    if (item) state.favs.unshift(Object.assign({}, item));
+  }
+  renderHistory();
+}
 
-  document.body.addEventListener('click', function(e) {
-    const panelBtn = e.target.closest('[data-panel]');
-    if (panelBtn) { tglPanel(panelBtn.getAttribute('data-panel')); return; }
+function updateFavNote(id, val) {
+  const item = state.favs.find(x => x.id === id);
+  if (item) item.note = val;
+}
 
-    const lockBtn = e.target.closest('[data-lock]');
-    if (lockBtn) { tgl(lockBtn.getAttribute('data-lock')); return; }
+function applySnap(id, fromFav) {
+  const list = fromFav ? state.favs : state.history;
+  const s = list.find(x => x.id === id);
+  if (!s) return;
+  const mObj = MODES.find(m => m.name === s.mode);
+  if (mObj) setModeBanner(mObj);
+  document.getElementById("val-team").textContent = s.team;
+  document.getElementById("val-chal").textContent = s.chal;
+  document.getElementById("val-skin").textContent = s.skin;
+  document.getElementById("val-pick").textContent = s.pick;
+  checkWeaponUnlock();
+}
 
-    const spinBtn = e.target.closest('[data-spin]');
-    if (spinBtn) { spin(spinBtn.getAttribute('data-spin'), true); return; }
-  });
+function renderHistory() {
+  const favEl = document.getElementById("favList");
+  const histEl = document.getElementById("histList");
+  favEl.innerHTML = state.favs.length ? state.favs.map(f =>
+    `<div class="hist-item">
+      <div><b>⭐ ${f.mode}</b> • ${f.team} • ${f.chal} • Скин ${f.skin}</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input class="note-in" placeholder="Заметка к сету..." value="${f.note.replace(/"/g,'&quot;')}" oninput="updateFavNote(${f.id}, this.value)">
+        <button onclick="applySnap(${f.id}, true)">Выбрать</button>
+        <button onclick="toggleFav(${f.id})">✖</button>
+      </div>
+    </div>`
+  ).join("") : "<div style='font-size:12px;color:#d0d7e3;'>Пока нет избранных сетов — нажмите ☆ в истории ниже.</div>";
 
-  document.getElementById('sw-num').addEventListener('click', function() { setSource('num'); });
-  document.getElementById('sw-list').addEventListener('click', function() { setSource('list'); });
-  document.getElementById('btn-save-lists').addEventListener('click', function() { saveCustomLists(true); });
-  document.getElementById('btn-spin-all').addEventListener('click', function() { spinAll(true, true); });
-  document.getElementById('btn-restart').addEventListener('click', restartAll);
+  histEl.innerHTML = state.history.length ? state.history.map(h => {
+    const isF = state.favs.some(x => x.id === h.id);
+    return `<div class="hist-item">
+      <div><span style="color:#d0d7e3;">[${h.time}]</span> <b>${h.mode}</b> • ${h.team} • ${h.chal} • Скин ${h.skin}</div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="toggleFav(${h.id})">${isF ? "⭐" : "☆"}</button>
+        <button onclick="applySnap(${h.id}, false)">Выбрать</button>
+      </div>
+    </div>`;
+  }).join("") : "<div style='font-size:12px;color:#d0d7e3;'>История пуста.</div>";
+}
 
-  loadCustomLists();
-  updateLockUI();
-  spinAll(false);
-});
+function renderStaticLists() {
+  document.getElementById("modesGrid").innerHTML = MODES.map(m =>
+    `<div class="mode-chip"><span style="font-size:18px;">${m.emoji}</span><span>${m.name}</span></div>`
+  ).join("");
+  document.getElementById("chalOddsList").innerHTML = CHALLENGES.map(c =>
+    `<div class="odds-row"><span>${c.name}</span><b>${c.pct}%</b></div>`
+  ).join("");
+  renderOdds();
+}
+
+function renderOdds() {
+  const emp = Math.max(0, Math.min(100, parseInt(document.getElementById("emptyPct").value || "25", 10)));
+  let html = WEAPONS.map(w => `<div class="odds-row"><span>🔫 ${w.name}</span><b>${w.pct}%</b></div>`).join("");
+  html += `<div class="odds-row" style="margin-top:8px;border-top:1px solid #333e54;padding-top:8px;"><span>🎒 Пустой слот (без Бекпака / Кроссовок / Питомца / Следа / Обёртки)</span><b>${emp}%</b></div>`;
+  document.getElementById("wepOddsList").innerHTML = html;
+}
+
+setInterval(() => {
+  if (!state.sess.running) return;
+  state.sess.sec++;
+  const m = String(Math.floor(state.sess.sec / 60)).padStart(2, "0");
+  const s = String(state.sess.sec % 60).padStart(2, "0");
+  document.getElementById("sessTime").textContent = m + ":" + s;
+}, 1000);
+
+function toggleTimer() {
+  state.sess.running = !state.sess.running;
+  document.getElementById("timerBtn").textContent = state.sess.running ? "⏸️" : "▶️";
+}
+
+function addGame(win) {
+  state.sess.games++;
+  if (win) {
+    state.sess.wins++;
+    state.sess.streak++;
+    if (state.sess.streak > state.sess.best) state.sess.best = state.sess.streak;
+  } else {
+    state.sess.losses++;
+    state.sess.streak = 0;
+  }
+  updateSessUI();
+}
+
+function resetSession() {
+  state.sess = { sec: 0, running: true, games: 0, wins: 0, losses: 0, streak: 0, best: 0 };
+  document.getElementById("sessTime").textContent = "00:00";
+  document.getElementById("timerBtn").textContent = "⏸️";
+  updateSessUI();
+}
+
+function updateSessUI() {
+  document.getElementById("sessGames").textContent = state.sess.games;
+  document.getElementById("sessWins").textContent = state.sess.wins;
+  document.getElementById("sessLosses").textContent = state.sess.losses;
+  document.getElementById("sessStreak").textContent = state.sess.streak;
+  document.getElementById("sessBest").textContent = state.sess.best;
+}
+
+renderStaticLists();
+renderHistory();
 </script>
 </body>
 </html>
